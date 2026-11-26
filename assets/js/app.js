@@ -771,10 +771,75 @@ function proceedToCheckout() {
 }
 
 function toggleMobileMenu() {
-  const nav = document.querySelector(".site-nav");
+  const nav = document.getElementById("siteNav");
+  const overlay = document.getElementById("mobileNavOverlay");
   if (nav) {
-    nav.classList.toggle("open");
+    const isOpen = nav.classList.toggle("open");
+    if (overlay) overlay.classList.toggle("open", isOpen);
+    document.body.classList.toggle("menu-locked", isOpen);
   }
+}
+
+function closeMobileMenu() {
+  const nav = document.getElementById("siteNav");
+  const overlay = document.getElementById("mobileNavOverlay");
+  if (nav) nav.classList.remove("open");
+  if (overlay) overlay.classList.remove("open");
+  document.body.classList.remove("menu-locked");
+}
+
+function setActiveBottomNav(btn) {
+  document.querySelectorAll(".bottom-nav-item").forEach(item => item.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+}
+
+function toggleSubmenu(e, btn) {
+  if (e) {
+    e.preventDefault();
+    e.stopPropagation();
+  }
+  const parentItem = btn.closest(".nav-item");
+  if (!parentItem) return;
+  const isExpanded = parentItem.classList.toggle("submenu-open");
+  btn.setAttribute("aria-expanded", isExpanded ? "true" : "false");
+}
+
+// Touch swipe support for Hero Slider on mobile devices
+function setupSliderTouch() {
+  const sliderSection = document.querySelector(".hero-slider-section");
+  if (!sliderSection) return;
+
+  let startX = 0;
+  let startY = 0;
+  let isSwiping = false;
+
+  sliderSection.addEventListener("touchstart", (e) => {
+    if (e.touches.length === 1) {
+      startX = e.touches[0].clientX;
+      startY = e.touches[0].clientY;
+      isSwiping = true;
+      pauseSlider();
+    }
+  }, { passive: true });
+
+  sliderSection.addEventListener("touchend", (e) => {
+    if (!isSwiping || e.changedTouches.length === 0) return;
+    const endX = e.changedTouches[0].clientX;
+    const endY = e.changedTouches[0].clientY;
+    const diffX = startX - endX;
+    const diffY = startY - endY;
+
+    // Detect horizontal swipe if deltaX > deltaY
+    if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 40) {
+      if (diffX > 0) {
+        nextSlide();
+      } else {
+        prevSlide();
+      }
+    }
+    isSwiping = false;
+    startSlider();
+  }, { passive: true });
 }
 
 // GSAP Animations & Typography Orchestration
@@ -869,6 +934,7 @@ document.addEventListener("DOMContentLoaded", () => {
   renderCart();
   updateWishlistBadges();
   startSlider();
+  setupSliderTouch();
   setupSearch();
 
   // Sort dropdown
