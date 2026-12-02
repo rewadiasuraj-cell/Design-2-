@@ -98,12 +98,13 @@
               </button>
             </div>
             <div class="dropdown-menu">
-              <a href="#products" class="dropdown-item" onclick="closeMobileMenu(); filterBy('power-tools')">Yorker Pro Series</a>
-              <a href="#products" class="dropdown-item" onclick="closeMobileMenu(); filterBy('power-tools')">Yorker Gold Series</a>
-              <a href="#products" class="dropdown-item" onclick="closeMobileMenu(); filterBy('power-tools')">Yorker Googly Series</a>
-              <a href="#products" class="dropdown-item" onclick="closeMobileMenu(); filterBy('power-tools')">Electric Drills & Impact Drills</a>
-              <a href="#products" class="dropdown-item" onclick="closeMobileMenu(); filterBy('power-tools')">Angle Grinders & Marble Cutters</a>
-              <a href="#products" class="dropdown-item" onclick="closeMobileMenu(); filterBy('power-tools')">Concrete Vibrators & Mixers</a>
+              <a href="#products" class="dropdown-item" onclick="closeMobileMenu(); filterBy('power-tools')">All Power Tools (65)</a>
+              <a href="#products" class="dropdown-item" onclick="closeMobileMenu(); filterBy('yorker-pro-series')">Yorker Pro Series</a>
+              <a href="#products" class="dropdown-item" onclick="closeMobileMenu(); filterBy('yorker-gold-series')">Yorker Gold Series</a>
+              <a href="#products" class="dropdown-item" onclick="closeMobileMenu(); filterBy('yorker-googly-series')">Yorker Googly Series</a>
+              <a href="#products" class="dropdown-item" onclick="closeMobileMenu(); filterBy('diamond-blades')">Diamond Saw Blades (31)</a>
+              <a href="#products" class="dropdown-item" onclick="closeMobileMenu(); filterBy('tct-blades')">TCT Saw Blades (9)</a>
+              <a href="#products" class="dropdown-item" onclick="closeMobileMenu(); filterBy('spares')">Spares &amp; Armatures (9)</a>
             </div>
           </li>
 
@@ -148,7 +149,11 @@
           </li>
 
           <li class="nav-item">
-            <a href="#products" class="nav-link" onclick="closeMobileMenu(); filterBy('handtools')">Hand & Garden</a>
+            <a href="#products" class="nav-link" onclick="closeMobileMenu(); filterBy('handtools')">Hand &amp; Garden</a>
+          </li>
+
+          <li class="nav-item">
+            <a href="#products" class="nav-link" onclick="closeMobileMenu(); filterBy('accessories')">Accessories &amp; Agriculture</a>
           </li>
 
           <li class="nav-item">
@@ -586,7 +591,7 @@
           <h4>Stay Connected</h4>
           <p style="font-size:13px;margin-bottom:12px;">Subscribe for new Yorker launches, wholesale price drops, and dealer catalogs.</p>
           <form class="newsletter-form" onsubmit="event.preventDefault(); showToast('Thank you for connecting with Yorker Tools Centre!'); this.reset();">
-            <input type="email" placeholder="Enter email address" required>
+            <input type="email" id="newsletterEmail" name="email" placeholder="Enter email address" required>
             <button type="submit">Subscribe</button>
           </form>
 
