@@ -353,52 +353,63 @@
           </div>
         </a>
 
-        <!-- 4. TCT Saw Blades -->
-        <a href="#products" onclick="filterBy('power-tools')" class="category-card">
+        <!-- 4. Diamond Saw Blades -->
+        <a href="#products" onclick="filterBy('diamond-blades')" class="category-card">
           <div class="category-img-wrapper">
-            <img src="assets/images/cat-tct.webp" alt="TCT Saw Blades" loading="lazy">
+            <img src="assets/images/cat-diamond-saw.jpg" alt="Diamond Saw Blades" loading="lazy">
           </div>
           <div class="category-body">
-            <span class="category-name">TCT & Diamond Saw Blades</span>
+            <span class="category-name">Diamond Saw Blades</span>
             <span class="category-arrow">→</span>
           </div>
         </a>
 
-        <!-- 5. Measuring Tools -->
+        <!-- 5. TCT Saw Blades -->
+        <a href="#products" onclick="filterBy('tct-blades')" class="category-card">
+          <div class="category-img-wrapper">
+            <img src="assets/images/cat-tct.webp" alt="TCT Saw Blades" loading="lazy">
+          </div>
+          <div class="category-body">
+            <span class="category-name">TCT Saw Blades (Wood &amp; Alu)</span>
+            <span class="category-arrow">→</span>
+          </div>
+        </a>
+
+        <!-- 6. Measuring Tools -->
         <a href="#products" onclick="filterBy('measuring')" class="category-card">
           <div class="category-img-wrapper">
             <img src="assets/images/cat-measuring.webp" alt="Measuring Tapes & Tools" loading="lazy">
           </div>
           <div class="category-body">
-            <span class="category-name">Measuring Tapes & Meters</span>
+            <span class="category-name">Measuring Tapes &amp; Meters</span>
             <span class="category-arrow">→</span>
           </div>
         </a>
 
-        <!-- 6. Heavy Duty Hammer Drills -->
+        <!-- 7. Power Tools & Heavy Grinders -->
         <a href="#products" onclick="filterBy('power-tools')" class="category-card">
           <div class="category-img-wrapper">
-            <img src="assets/images/cat-hammer.webp" alt="Hammer Drills & Breakers" loading="lazy">
+            <img src="assets/images/cat-power-tools.jpg" alt="Power Tools & Hammer Drills" loading="lazy">
           </div>
           <div class="category-body">
-            <span class="category-name">Hammer Drills & Breakers</span>
+            <span class="category-name">Power Tools &amp; Grinders</span>
             <span class="category-arrow">→</span>
           </div>
         </a>
 
-        <!-- 7. Hand & Garden Tools -->
+        <!-- 8. Hand & Garden Tools -->
         <a href="#products" onclick="filterBy('handtools')" class="category-card">
           <div class="category-img-wrapper">
             <img src="assets/images/cat-handtools.webp" alt="Hand & Garden Tools" loading="lazy">
           </div>
           <div class="category-body">
-            <span class="category-name">Hand & Garden Tools</span>
+            <span class="category-name">Hand &amp; Garden Tools</span>
             <span class="category-arrow">→</span>
           </div>
         </a>
 
-        <!-- 8. Spirit Levels -->
-        <a href="#products" onclick="filterBy('measuring')" class="category-card">
+        <!-- 9. Spirit Levels -->
+        <a href="#products" onclick="filterBy('spirit-level')" class="category-card">
           <div class="category-img-wrapper">
             <img src="assets/images/cat-levels.jpg" alt="Spirit Levels Pro Series" loading="lazy">
           </div>
@@ -408,13 +419,35 @@
           </div>
         </a>
 
-        <!-- 9. Spares & Carbon Brushes -->
+        <!-- 10. Accessories & Drill Bits -->
+        <a href="#products" onclick="filterBy('accessories')" class="category-card">
+          <div class="category-img-wrapper">
+            <img src="assets/images/cat-accessories.jpg" alt="Accessories & SDS Drill Bits" loading="lazy">
+          </div>
+          <div class="category-body">
+            <span class="category-name">Accessories &amp; Drill Bits</span>
+            <span class="category-arrow">→</span>
+          </div>
+        </a>
+
+        <!-- 11. Agriculture Machines -->
+        <a href="#products" onclick="filterBy('agriculture')" class="category-card">
+          <div class="category-img-wrapper">
+            <img src="assets/images/cat-agricultural.jpg" alt="Agriculture Machines & Sprayers" loading="lazy">
+          </div>
+          <div class="category-body">
+            <span class="category-name">Agriculture Machines</span>
+            <span class="category-arrow">→</span>
+          </div>
+        </a>
+
+        <!-- 12. Spares & Carbon Brushes -->
         <a href="#products" onclick="filterBy('spares')" class="category-card">
           <div class="category-img-wrapper">
             <img src="assets/images/cat-spares.jpg" alt="Spares & Carbon Brushes" loading="lazy">
           </div>
           <div class="category-body">
-            <span class="category-name">Spares & Carbon Brushes</span>
+            <span class="category-name">Spares &amp; Carbon Brushes</span>
             <span class="category-arrow">→</span>
           </div>
         </a>
@@ -426,25 +459,31 @@
   <section class="products-section" id="products">
     <div class="container">
       <div class="showcase-header">
-        <div class="section-tag">Direct Factory Catalog</div>
-        <h2 class="section-title">Yorker Featured Tools</h2>
-        <p style="color:var(--text-muted);font-size:15px;">Discover industrial grade power tools, cordless machinery, and precision abrasives with guaranteed factory warranty.</p>
+        <div class="section-tag">Complete Factory Catalog</div>
+        <h2 class="section-title">Yorker Complete Product Range</h2>
+        <p style="color:var(--text-muted);font-size:15px;">All 300+ industrial grade power tools, cordless machinery, diamond &amp; TCT blades, abrasives, measuring instruments, hand tools &amp; spares from Yorker Tools Centre.</p>
       </div>
 
       <!-- Filter Tabs & Sort Controls Bar -->
       <div class="filter-bar-container">
-        <div class="filter-tabs">
+        <div class="filter-tabs" id="catalogFilterTabs">
           <button class="filter-btn active" data-category="all">All Tools</button>
           <button class="filter-btn" data-category="power-tools">Power Tools</button>
           <button class="filter-btn" data-category="cordless">Cordless 21V</button>
+          <button class="filter-btn" data-category="diamond-blades">Diamond Blades</button>
+          <button class="filter-btn" data-category="tct-blades">TCT Blades</button>
           <button class="filter-btn" data-category="abrasives">Abrasives</button>
+          <button class="filter-btn" data-category="handtools">Hand Tools</button>
           <button class="filter-btn" data-category="measuring">Measuring</button>
-          <button class="filter-btn" data-category="handtools">Hand & Garden</button>
+          <button class="filter-btn" data-category="accessories">Accessories &amp; Bits</button>
+          <button class="filter-btn" data-category="agriculture">Agriculture</button>
+          <button class="filter-btn" data-category="spares">Spares</button>
+          <button class="filter-btn" data-category="other-brands">Other Brands</button>
         </div>
 
         <div>
           <select class="sort-select" id="sortSelect" aria-label="Sort products">
-            <option value="featured">Featured Tools</option>
+            <option value="featured">Featured &amp; Latest</option>
             <option value="price-low">Price: Low to High</option>
             <option value="price-high">Price: High to Low</option>
             <option value="rating">Top Rated (★)</option>
@@ -453,10 +492,22 @@
         </div>
       </div>
 
+      <!-- Catalog Count & Inline Filter Search -->
+      <div class="catalog-meta-bar">
+        <div class="catalog-count-text" id="catalogCountText">Loading complete Yorker catalog...</div>
+        <div class="catalog-inline-search">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2.2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <input type="text" id="catalogSearchInput" placeholder="Filter by tool name, code (e.g. 9358, FC-6100), size..." autocomplete="off">
+        </div>
+      </div>
+
       <!-- Dynamic Product Grid -->
       <div class="products-grid" id="productsGrid">
         <!-- Rendered via app.js -->
       </div>
+
+      <!-- Pagination / Load More -->
+      <div class="products-pagination" id="productsPagination"></div>
     </div>
   </section>
 
@@ -634,8 +685,9 @@
           <p class="qv-desc" id="qvDesc"></p>
           
           <ul class="qv-specs-list" id="qvSpecs"></ul>
+          <div id="qvTableContainer"></div>
 
-          <div style="display:flex;gap:12px;align-items:center;">
+          <div id="qvCartActions" style="display:flex;gap:12px;align-items:center;">
             <div class="qty-controls" style="padding:4px 8px;">
               <button class="qty-btn" onclick="const q=document.getElementById('qvQtyInput'); if(q.value>1) q.value--;">-</button>
               <input type="number" id="qvQtyInput" value="1" min="1" style="width:36px;border:none;text-align:center;font-weight:700;font-size:14px;outline:none;">
@@ -644,6 +696,14 @@
             <button class="btn btn-primary" id="qvAddToCartBtn" style="flex:1;">
               Add To Cart
             </button>
+          </div>
+          <div id="qvQuoteActions" style="display:none;gap:10px;flex-wrap:wrap;">
+            <a id="qvWhatsappBtn" href="#" target="_blank" rel="noopener" class="btn btn-primary" style="flex:1;background:#16a34a;text-align:center;justify-content:center;">
+              WhatsApp Wholesale Quote
+            </a>
+            <a id="qvOfficialLink" href="#" target="_blank" rel="noopener" class="btn btn-secondary" style="color:var(--dark);border-color:var(--border);">
+              Official Page ↗
+            </a>
           </div>
         </div>
       </div>
@@ -672,6 +732,7 @@
   <div class="toast-container" id="toastContainer"></div>
 
   <!-- Scripts -->
+  <script src="assets/js/products.js"></script>
   <script src="assets/js/app.js"></script>
   <script>
     function filterBy(cat) {
@@ -679,7 +740,7 @@
         if(btn.dataset.category.toLowerCase() === cat.toLowerCase()) btn.classList.add('active');
         else btn.classList.remove('active');
       });
-      renderProducts(cat);
+      renderProducts(cat, currentSort, true);
       const target = document.getElementById('products');
       if (target) target.scrollIntoView({ behavior: 'smooth' });
     }

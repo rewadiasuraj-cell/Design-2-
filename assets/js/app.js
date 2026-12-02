@@ -1,329 +1,8 @@
 /**
  * Yorker Tools Centre - Premium Web Application & GSAP Controller
  * Bharat ka viswas, मजबूत टूल्स के साथ
+ * (Product catalog loaded from assets/js/products.js)
  */
-
-// Yorker Product Catalog with Quick Specs & Badges
-const PRODUCTS = [
-  {
-    id: 1,
-    name: "Yorker 10mm Electric Drill (L+R)",
-    brand: "Yorker",
-    series: "Yorker Pro Series",
-    category: "power-tools",
-    price: 1450,
-    mrp: 2100,
-    image: "assets/images/prod-drill-10mm.jpg",
-    rating: 4.8,
-    reviews: 132,
-    badge: "Top Seller",
-    quickSpecs: ["450W Motor", "10mm Chuck", "2600 RPM", "L+R Reverse"],
-    specs: {
-      "Chuck Size": "10 mm Keyed Steel Chuck",
-      "Power Input": "450W 100% Pure Copper Motor",
-      "Rotation": "Forward & Reverse Selector (L+R)",
-      "No-Load Speed": "0 - 2,600 RPM Variable",
-      "Drilling Capacity": "Steel: 10mm | Wood: 20mm"
-    },
-    description: "Compact 10mm reversible electric drill with variable speed trigger and lock-on switch, built for rigorous daily workshop, furniture making, and fabrication jobs."
-  },
-  {
-    id: 2,
-    name: "Yorker Angle Grinder FC-6100 (Googly Series)",
-    brand: "Yorker",
-    series: "Googly Series",
-    category: "power-tools",
-    price: 1850,
-    mrp: 2600,
-    image: "assets/images/prod-grinder-6100.jpg",
-    rating: 4.9,
-    reviews: 215,
-    badge: "Googly Series",
-    quickSpecs: ["850W Power", "100mm Disc", "11000 RPM", "Slim Body"],
-    specs: {
-      "Wheel Diameter": "100 mm (4 Inch)",
-      "Motor Capacity": "850W High-Speed Copper Armature",
-      "No-Load Speed": "11,000 RPM",
-      "Spindle Thread": "M10 Standard",
-      "Body Design": "Ultra-Slim Ergonomic Barrel Grip"
-    },
-    description: "The famous Yorker Googly Series 4-inch angle grinder engineered for fast metal cutting, structural weld grinding, and masonry profiling."
-  },
-  {
-    id: 3,
-    name: "Yorker Angle Grinder AG-125 (Gold Series)",
-    brand: "Yorker",
-    series: "Yorker Gold Series",
-    category: "power-tools",
-    price: 2350,
-    mrp: 3200,
-    image: "assets/images/prod-grinder-ag125.jpg",
-    rating: 4.9,
-    reviews: 94,
-    badge: "Gold Series",
-    quickSpecs: ["1050W Heavy", "125mm Disc", "Continuous Duty", "Rear Toggle"],
-    specs: {
-      "Wheel Diameter": "125 mm (5 Inch)",
-      "Rated Power": "1050 Watts Industrial Grade",
-      "Armature": "100% Epoxy Coated Heavy Armature",
-      "Switch Type": "Rear Dust-Sealed Toggle Switch",
-      "Duty Cycle": "Heavy-Duty Continuous Workshop Use"
-    },
-    description: "Heavy-duty 125mm 1050W grinder from Yorker Gold Series designed for structural steel cutting, pipe fabrication, and masonry profiling."
-  },
-  {
-    id: 4,
-    name: "Yorker Cordless Drill YK-DR21V Li-Ion Kit",
-    brand: "Yorker",
-    series: "Cordless Series",
-    category: "cordless",
-    price: 3600,
-    mrp: 4900,
-    image: "assets/images/prod-cordless-drill-21v.jpg",
-    rating: 4.8,
-    reviews: 88,
-    badge: "21V Li-Ion",
-    quickSpecs: ["21V Li-Ion", "42 N.m Torque", "2-Speed Gear", "Auto-Lock"],
-    specs: {
-      "Battery": "21V 2.0Ah High Drain Li-ion",
-      "Torque Settings": "18 + 1 Torque Clutch",
-      "Max Torque": "42 N.m",
-      "Chuck": "10mm Keyless Auto-Lock Chuck",
-      "Gears": "2-Speed Mechanical All-Metal Gearbox"
-    },
-    description: "Multi-purpose 21V cordless drill/driver with LED work light, dual-speed gearing, and ergonomic rubberized balance grip for on-site mobility."
-  },
-  {
-    id: 5,
-    name: "Yorker Cordless Brushless Power Wrench",
-    brand: "Yorker",
-    series: "Cordless Series",
-    category: "cordless",
-    price: 4250,
-    mrp: 5800,
-    image: "assets/images/prod-cordless-wrench.png",
-    rating: 4.9,
-    reviews: 73,
-    badge: "Brushless",
-    quickSpecs: ["Brushless", "380 N.m", "1/2\" Anvil", "Auto-Brake"],
-    specs: {
-      "Drive": "1/2 Inch Square Anvil",
-      "Motor": "Brushless Heavy Duty Motor",
-      "Max Torque": "380 N.m High Impact",
-      "Impact Rate": "0 - 3,300 BPM",
-      "Reverse Stop": "Intelligent Auto-Brake Reverse Protection"
-    },
-    description: "High-torque brushless cordless impact wrench engineered for scaffolders, automobile workshops, and structural bolt tightening."
-  },
-  {
-    id: 6,
-    name: "Yorker Cordless Angle Grinder 21V",
-    brand: "Yorker",
-    series: "Cordless Series",
-    category: "cordless",
-    price: 3950,
-    mrp: 5400,
-    image: "assets/images/prod-cordless-grinder.png",
-    rating: 4.7,
-    reviews: 62,
-    badge: "Cordless Pro",
-    quickSpecs: ["21V Wireless", "100mm Disc", "8500 RPM", "Soft-Start"],
-    specs: {
-      "Disc Diameter": "100 mm (4 Inch)",
-      "Battery Type": "21V Li-Ion Interchangeable",
-      "Speed": "8,500 RPM",
-      "Safety": "Overload & Soft-Start Protection"
-    },
-    description: "Cordless liberty on the job site with Yorker 21V cordless grinder. Ideal for quick cuts on roofs, scaffolding, and remote job sites."
-  },
-  {
-    id: 7,
-    name: "Yorker Cordless Blower YK-BL21V",
-    brand: "Yorker",
-    series: "Cordless Series",
-    category: "cordless",
-    price: 2150,
-    mrp: 2900,
-    image: "assets/images/prod-cordless-blower.png",
-    rating: 4.6,
-    reviews: 51,
-    badge: "High Velocity",
-    quickSpecs: ["21V Power", "2.8 m³/min", "Flexible Rubber", "1.4 kg Light"],
-    specs: {
-      "Voltage": "21V Li-Ion",
-      "Air Volume": "2.8 m³/min High Flow",
-      "Nozzle": "Flexible Rubber Extension Nozzle",
-      "Weight": "1.4 kg Ultra-Lightweight"
-    },
-    description: "Fast job-site dust clearing, workshop cleanups, and machinery maintenance with compact high-velocity airflow."
-  },
-  {
-    id: 8,
-    name: "Yorker Tile Vibration Machine YK-TTV-12/21V",
-    brand: "Yorker",
-    series: "Cordless Series",
-    category: "cordless",
-    price: 2800,
-    mrp: 3900,
-    image: "assets/images/prod-tile-vibrator.png",
-    rating: 4.9,
-    reviews: 110,
-    badge: "Tiling Pro",
-    quickSpecs: ["50 kg Suction", "10,000 VPM", "6 Speed Gears", "130mm Cup"],
-    specs: {
-      "Suction Cup": "130 mm Strong Rubber Suction Plate",
-      "Adsorption Capacity": "50 kg Lifting Load",
-      "Vibration Frequency": "0 - 10,000 VPM (6 Adjustable Gears)",
-      "Application": "Wall Tiles, Floor Tiles & Granite Slabs"
-    },
-    description: "Professional cordless tiler suction and vibrator machine ensuring hollow-free tile adhesion and rapid leveling."
-  },
-  {
-    id: 9,
-    name: "Yorker Zirconia Flap Disc 100mm (Pack of 10)",
-    brand: "Yorker",
-    series: "Abrasives",
-    category: "abrasives",
-    price: 650,
-    mrp: 900,
-    image: "assets/images/prod-flap-disc.png",
-    rating: 4.8,
-    reviews: 178,
-    badge: "Zirconia Grain",
-    quickSpecs: ["100x16 mm", "Grit 60/80", "13700 RPM", "Pack of 10"],
-    specs: {
-      "Size": "100 x 16 mm (4 Inch)",
-      "Grit": "Grit 60 / 80 High Density Zirconia Alumina",
-      "Backing": "Reinforced Fiberglass Mesh",
-      "Max Speed": "13,700 RPM"
-    },
-    description: "Premium self-sharpening abrasive grains for smooth weld removal, rust scraping, and metal surface finishing."
-  },
-  {
-    id: 10,
-    name: "Yorker Felt Buff Wool Polishing Pad 4 Inch",
-    brand: "Yorker",
-    series: "Abrasives",
-    category: "abrasives",
-    price: 120,
-    mrp: 180,
-    image: "assets/images/prod-felt-buff.jpg",
-    rating: 4.7,
-    reviews: 84,
-    badge: "Mirror Polish",
-    quickSpecs: ["100% Pure Wool", "100mm Disc", "Mirror Finish", "High Density"],
-    specs: {
-      "Material": "100% Compressed Australian Wool",
-      "Diameter": "100 mm",
-      "Bore": "16 mm Standard",
-      "Application": "Stainless Steel Mirror Polishing & Marble"
-    },
-    description: "Dense compressed pure wool buffing wheel designed to yield high-gloss mirror finish when used with green or white compound bars."
-  },
-  {
-    id: 11,
-    name: "Yorker Cocktail Saw Noki Ari Hand Saw",
-    brand: "Yorker",
-    series: "Hand Tools",
-    category: "handtools",
-    price: 380,
-    mrp: 550,
-    image: "assets/images/prod-cocktail-saw.png",
-    rating: 4.8,
-    reviews: 95,
-    badge: "SK-5 Steel",
-    quickSpecs: ["SK-5 Steel", "Triple Edge", "250mm Blade", "TPR Grip"],
-    specs: {
-      "Blade Material": "SK-5 High Carbon Japanese Steel",
-      "Teeth": "Triple Edge Induction Hardened",
-      "Handle": "Slip-Resistant Ergonomic TPR Grip",
-      "Blade Length": "250 mm"
-    },
-    description: "Razor sharp cocktail saw for rapid flush cutting, branch pruning, PVC pipe cutting, and fine joinery woodwork."
-  },
-  {
-    id: 12,
-    name: "Yorker Premium Garden Tool Set (4 Pcs)",
-    brand: "Yorker",
-    series: "Garden Tools",
-    category: "handtools",
-    price: 850,
-    mrp: 1200,
-    image: "assets/images/prod-garden-set.png",
-    rating: 4.9,
-    reviews: 140,
-    badge: "Complete Kit",
-    quickSpecs: ["4 Pc Tools", "Rust-Proof", "Soft Grip", "1 Yr Warranty"],
-    specs: {
-      "Included": "Trowel, Transplanter, Cultivator & Weeder",
-      "Material": "Heavy Gauge Rust-Proof Coated Steel",
-      "Handles": "Comfort Ergonomic Soft Rubber",
-      "Warranty": "1 Year Yorker Guarantee"
-    },
-    description: "Complete 4-piece garden care kit designed for nursery work, soil loosening, transplantation, and weeding."
-  },
-  {
-    id: 13,
-    name: "Yorker Flower Cutter Eco Garden Pruner",
-    brand: "Yorker",
-    series: "Garden Tools",
-    category: "handtools",
-    price: 290,
-    mrp: 420,
-    image: "assets/images/prod-flower-cutter.png",
-    rating: 4.7,
-    reviews: 67,
-    badge: "Eco Series",
-    quickSpecs: ["Stainless Steel", "Safety Lock", "Volute Spring", "Clean Cut"],
-    specs: {
-      "Blade": "Stainless Steel Bypass Blades",
-      "Lock": "Single Hand Safety Thumb Lock",
-      "Spring": "High Tensile Volute Spring"
-    },
-    description: "Effortless clean pruning for rose bushes, bonsai, floral stems, and nursery shrubs without bruising the plant."
-  },
-  {
-    id: 14,
-    name: "Yorker Aluminium Spirit Level (Pro Series Magnetic) 24\"",
-    brand: "Yorker",
-    series: "Measuring Tools",
-    category: "measuring",
-    price: 590,
-    mrp: 850,
-    image: "assets/images/prod-spirit-level-pro.png",
-    rating: 4.9,
-    reviews: 123,
-    badge: "Pro Magnetic",
-    quickSpecs: ["600mm / 24\"", "Rare-Earth Magnets", "0.5mm/m Acc.", "3 Vials"],
-    specs: {
-      "Length": "600 mm (24 Inch)",
-      "Magnets": "Milled Bottom with Powerful Rare-Earth Magnets",
-      "Accuracy": "0.5 mm/m High Precision Shockproof Vials",
-      "Vials": "Horizontal, Vertical & 45 Degree"
-    },
-    description: "Heavy-duty extruded aluminum frame spirit level with magnetic V-groove base for pipefitters, masons, and interior fabricators."
-  },
-  {
-    id: 15,
-    name: "Yorker High Performance Carbon Brushes (Set of 10)",
-    brand: "Yorker",
-    series: "Spares & Armatures",
-    category: "spares",
-    price: 220,
-    mrp: 350,
-    image: "assets/images/prod-carbon-brush.jpg",
-    rating: 4.8,
-    reviews: 205,
-    badge: "OEM Spares",
-    quickSpecs: ["Low Spark", "Electrolytic Graphite", "Set of 10", "Universal"],
-    specs: {
-      "Grade": "High Density Electrolytic Graphite",
-      "Copper Wire": "High-Flex Pure Copper Shunt with Spring",
-      "Compatibility": "Angle Grinders, Marble Cutters, Drills"
-    },
-    description: "Ultra-low spark, long-life carbon brushes protecting armatures and commutators from excessive heat wear."
-  }
-];
 
 // Yorker Authorized Dealer Network
 const DEALERS = [
@@ -398,95 +77,206 @@ function toggleWishlist(id, btnElement) {
   saveWishlist();
 }
 
-// Render Products with Quick Specs & Badges
+// Render Products with Quick Specs, Badges, Search & Pagination
 let currentCategory = "all";
 let currentSort = "featured";
+let catalogSearchQuery = "";
+let visibleLimit = 24;
+const PAGE_STEP = 24;
 
-function renderProducts(categoryFilter = currentCategory, sortBy = currentSort) {
+function matchesCategory(p, cat) {
+  if (!cat || cat === "all") return true;
+  const target = cat.toLowerCase();
+  if (p.category && p.category.toLowerCase() === target) return true;
+  if (p.categorySlugs && p.categorySlugs.some(s => s.toLowerCase() === target)) return true;
+  if (p.series && p.series.toLowerCase().includes(target)) return true;
+  return false;
+}
+
+function matchesQuery(p, q) {
+  if (!q) return true;
+  const term = q.toLowerCase();
+  if (p.name.toLowerCase().includes(term)) return true;
+  if (p.series && p.series.toLowerCase().includes(term)) return true;
+  if (p.category && p.category.toLowerCase().includes(term)) return true;
+  if ((p.quickSpecs || []).some(s => String(s).toLowerCase().includes(term))) return true;
+  if (p.specTable && p.specTable.rows) {
+    if (p.specTable.rows.some(r => r.some(cell => String(cell).toLowerCase().includes(term)))) return true;
+  }
+  return false;
+}
+
+function updateFilterTabCounts() {
+  document.querySelectorAll("#catalogFilterTabs .filter-btn").forEach(btn => {
+    const cat = btn.dataset.category;
+    const count = cat === "all" ? PRODUCTS.length : PRODUCTS.filter(p => matchesCategory(p, cat)).length;
+    const baseLabel = btn.dataset.label || btn.textContent.trim();
+    btn.dataset.label = baseLabel;
+    btn.innerHTML = `${baseLabel}<span class="filter-count-pill">${count}</span>`;
+  });
+}
+
+function loadMoreProducts() {
+  visibleLimit += PAGE_STEP;
+  renderProducts(currentCategory, currentSort, false);
+}
+
+function showAllProducts() {
+  visibleLimit = PRODUCTS.length + 50;
+  renderProducts(currentCategory, currentSort, false);
+}
+
+function renderProducts(categoryFilter = currentCategory, sortBy = currentSort, resetLimit = true) {
   currentCategory = categoryFilter;
   currentSort = sortBy;
+  if (resetLimit) {
+    visibleLimit = PAGE_STEP;
+  }
   if (!productsGrid) return;
 
-  let filtered = currentCategory === "all" 
-    ? [...PRODUCTS] 
-    : PRODUCTS.filter(p => p.category === currentCategory || p.series.toLowerCase().includes(currentCategory.toLowerCase()));
+  let filtered = PRODUCTS.filter(p => matchesCategory(p, currentCategory) && matchesQuery(p, catalogSearchQuery));
 
   // Sorting
   if (currentSort === "price-low") {
-    filtered.sort((a, b) => a.price - b.price);
+    filtered.sort((a, b) => (a.price || 999999) - (b.price || 999999));
   } else if (currentSort === "price-high") {
-    filtered.sort((a, b) => b.price - a.price);
+    filtered.sort((a, b) => (b.price || 0) - (a.price || 0));
   } else if (currentSort === "rating") {
     filtered.sort((a, b) => b.rating - a.rating);
   } else if (currentSort === "name") {
     filtered.sort((a, b) => a.name.localeCompare(b.name));
   }
 
-  productsGrid.innerHTML = filtered.map(p => {
-    const isWishlisted = wishlist.includes(p.id);
-    const discount = Math.round(((p.mrp - p.price) / p.mrp) * 100);
+  const visibleItems = filtered.slice(0, visibleLimit);
+  const countEl = document.getElementById("catalogCountText");
+  if (countEl) {
+    if (filtered.length === 0) {
+      countEl.innerHTML = `No products matched your filter. <a href="javascript:void(0)" onclick="resetCatalogFilters()" style="color:var(--primary);text-decoration:underline;">Reset filters</a>`;
+    } else {
+      countEl.innerHTML = `Showing <span>1–${visibleItems.length}</span> of <span>${filtered.length}</span> Yorker tools`;
+    }
+  }
 
-    return `
-      <div class="product-card" data-id="${p.id}">
-        <div class="product-badge-group">
-          <span class="product-badge">${p.badge}</span>
-        </div>
-        <button class="wishlist-btn-card ${isWishlisted ? 'active' : ''}" onclick="toggleWishlist(${p.id}, this)" title="Save to wishlist" aria-label="Wishlist">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="${isWishlisted ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-        </button>
-        <div class="product-img-box">
-          <img src="${p.image}" alt="${p.name}" loading="lazy">
-          <button class="quick-view-btn" onclick="openQuickView(${p.id})">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:inline;vertical-align:-2px;margin-right:4px;"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
-            Quick View
-          </button>
-        </div>
-        <div class="product-info">
-          <div class="product-brand">${p.series}</div>
-          <h4 class="product-title" title="${p.name}">${p.name}</h4>
-          
-          <div class="quick-specs-row">
-            ${(p.quickSpecs || []).slice(0, 3).map(s => `<span class="spec-chip">${s}</span>`).join("")}
-          </div>
-
-          <div class="product-rating">
-            <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
-            <span class="rating-count">(${p.reviews} verified reviews)</span>
-          </div>
-          
-          <div class="product-price-row">
-            <span class="product-price">${formatINR(p.price)}</span>
-            <span class="product-mrp">${formatINR(p.mrp)}</span>
-            <span class="discount-pill">${discount}% OFF</span>
-          </div>
-
-          <div class="card-action-btns">
-            <button class="add-to-cart-btn" onclick="addToCart(${p.id})">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
-              Add
-            </button>
-            <button class="buy-now-card-btn" onclick="buyNow(${p.id})">
-              Buy Now
-            </button>
-          </div>
-        </div>
+  if (visibleItems.length === 0) {
+    productsGrid.innerHTML = `
+      <div style="grid-column:1/-1;text-align:center;padding:48px 20px;background:var(--bg-subtle);border-radius:var(--radius-lg);border:1px solid var(--border);">
+        <h3 style="font-family:var(--font-display);margin-bottom:8px;">No matching tools found</h3>
+        <p style="color:var(--text-muted);font-size:14px;margin-bottom:16px;">Try another keyword or clear your category filter.</p>
+        <button class="btn btn-primary" onclick="resetCatalogFilters()">Show All ${PRODUCTS.length} Products</button>
       </div>
     `;
-  }).join("");
+  } else {
+    productsGrid.innerHTML = visibleItems.map(p => {
+      const isWishlisted = wishlist.includes(p.id);
+      const hasPrice = p.price && p.price > 0;
+      const discount = hasPrice && p.mrp > p.price ? Math.round(((p.mrp - p.price) / p.mrp) * 100) : 0;
+      const waText = encodeURIComponent(`Hello Yorker Tools Centre, please share wholesale price & availability for: ${p.name}`);
 
-  // GSAP Entrance Animation for Product Cards (Safe fromTo)
+      const priceHtml = hasPrice
+        ? `<div class="product-price-row">
+             <span class="product-price">${formatINR(p.price)}</span>
+             ${p.mrp > p.price ? `<span class="product-mrp">${formatINR(p.mrp)}</span>` : ""}
+             ${discount > 0 ? `<span class="discount-pill">${discount}% OFF</span>` : ""}
+           </div>`
+        : `<div class="product-price-row">
+             <span class="wholesale-price-tag">Wholesale Quote</span>
+             <span class="wholesale-sub-note">Factory Direct</span>
+           </div>`;
+
+      const actionHtml = hasPrice
+        ? `<div class="card-action-btns">
+             <button class="add-to-cart-btn" onclick="addToCart(${p.id})">
+               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+               Add
+             </button>
+             <button class="buy-now-card-btn" onclick="buyNow(${p.id})">
+               Buy Now
+             </button>
+           </div>`
+        : `<div class="card-action-btns">
+             <button class="add-to-cart-btn" onclick="openQuickView(${p.id})">
+               View Specs
+             </button>
+             <a class="enquire-card-btn" href="https://wa.me/919999118454?text=${waText}" target="_blank" rel="noopener">
+               Enquire
+             </a>
+           </div>`;
+
+      return `
+        <div class="product-card" data-id="${p.id}">
+          <div class="product-badge-group">
+            <span class="product-badge">${p.badge}</span>
+          </div>
+          <button class="wishlist-btn-card ${isWishlisted ? 'active' : ''}" onclick="toggleWishlist(${p.id}, this)" title="Save to wishlist" aria-label="Wishlist">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="${isWishlisted ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+          </button>
+          <div class="product-img-box" onclick="openQuickView(${p.id})" style="cursor:pointer;">
+            <img src="${p.image}" alt="${p.name}" loading="lazy">
+            <button class="quick-view-btn" onclick="event.stopPropagation(); openQuickView(${p.id})">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:inline;vertical-align:-2px;margin-right:4px;"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+              Quick View
+            </button>
+          </div>
+          <div class="product-info">
+            <div class="product-brand">${p.series}</div>
+            <h4 class="product-title" title="${p.name}" onclick="openQuickView(${p.id})" style="cursor:pointer;">${p.name}</h4>
+            
+            <div class="quick-specs-row">
+              ${(p.quickSpecs || []).slice(0, 3).map(s => `<span class="spec-chip">${s}</span>`).join("")}
+            </div>
+
+            <div class="product-rating">
+              <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+              <span class="rating-count">(${p.reviews} verified)</span>
+            </div>
+            
+            ${priceHtml}
+            ${actionHtml}
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  // Render Pagination Controls
+  const paginationEl = document.getElementById("productsPagination");
+  if (paginationEl) {
+    const remaining = filtered.length - visibleItems.length;
+    if (remaining > 0) {
+      paginationEl.innerHTML = `
+        <button class="load-more-btn" onclick="loadMoreProducts()">Load More Tools (+${Math.min(PAGE_STEP, remaining)} of ${remaining} remaining)</button>
+        <button class="show-all-btn" onclick="showAllProducts()">Show All ${filtered.length} Tools</button>
+      `;
+    } else if (filtered.length > PAGE_STEP) {
+      paginationEl.innerHTML = `<span style="font-size:13px;color:var(--text-muted);font-weight:600;">Showing all ${filtered.length} products in this view</span>`;
+    } else {
+      paginationEl.innerHTML = "";
+    }
+  }
+
+  // Fast GSAP Entrance Animation for Product Cards (capped stagger)
   if (window.gsap) {
     try {
-      gsap.fromTo(".product-card", 
-        { opacity: 0, y: 20 },
-        { opacity: 1, y: 0, duration: 0.4, stagger: 0.04, ease: "power2.out" }
+      gsap.fromTo(".product-card",
+        { opacity: 0, y: 16 },
+        { opacity: 1, y: 0, duration: 0.3, stagger: { amount: 0.25 }, ease: "power2.out", clearProps: "transform" }
       );
-    } catch(e) {
+    } catch (e) {
       document.querySelectorAll(".product-card").forEach(c => c.style.opacity = 1);
     }
   } else {
     document.querySelectorAll(".product-card").forEach(c => c.style.opacity = 1);
   }
+}
+
+function resetCatalogFilters() {
+  catalogSearchQuery = "";
+  const inlineInput = document.getElementById("catalogSearchInput");
+  if (inlineInput) inlineInput.value = "";
+  document.querySelectorAll(".filter-btn").forEach(b => {
+    b.classList.toggle("active", b.dataset.category === "all");
+  });
+  renderProducts("all", currentSort, true);
 }
 
 function buyNow(id) {
@@ -597,22 +387,62 @@ function openQuickView(id) {
   const p = PRODUCTS.find(prod => prod.id === id);
   if (!p || !quickViewModal) return;
 
+  const hasPrice = p.price && p.price > 0;
   document.getElementById("qvImg").src = p.image;
   document.getElementById("qvBrand").textContent = p.series + " • Yorker Tools Centre Delhi";
   document.getElementById("qvTitle").textContent = p.name;
-  document.getElementById("qvPrice").textContent = formatINR(p.price);
+  document.getElementById("qvPrice").textContent = hasPrice ? formatINR(p.price) : "Wholesale Price on Request";
   document.getElementById("qvDesc").textContent = p.description;
 
   const specsList = document.getElementById("qvSpecs");
-  specsList.innerHTML = Object.entries(p.specs).map(([k, v]) => `
+  specsList.innerHTML = Object.entries(p.specs || {}).map(([k, v]) => `
     <li><span>${k}</span><strong>${v}</strong></li>
   `).join("");
 
-  document.getElementById("qvAddToCartBtn").onclick = () => {
-    const qty = parseInt(document.getElementById("qvQtyInput").value) || 1;
-    addToCart(p.id, qty);
-    closeQuickView();
-  };
+  const tableContainer = document.getElementById("qvTableContainer");
+  if (tableContainer) {
+    if (p.specTable && p.specTable.headers && p.specTable.rows && p.specTable.rows.length > 0) {
+      tableContainer.innerHTML = `
+        <div class="qv-table-wrap">
+          <table class="qv-spec-table">
+            <thead>
+              <tr>${p.specTable.headers.map(h => `<th>${h}</th>`).join("")}</tr>
+            </thead>
+            <tbody>
+              ${p.specTable.rows.map(row => `<tr>${row.map(cell => `<td>${cell}</td>`).join("")}</tr>`).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+    } else {
+      tableContainer.innerHTML = "";
+    }
+  }
+
+  const cartActions = document.getElementById("qvCartActions");
+  const quoteActions = document.getElementById("qvQuoteActions");
+  if (hasPrice) {
+    if (cartActions) cartActions.style.display = "flex";
+    if (quoteActions) quoteActions.style.display = "none";
+    document.getElementById("qvAddToCartBtn").onclick = () => {
+      const qty = parseInt(document.getElementById("qvQtyInput").value) || 1;
+      addToCart(p.id, qty);
+      closeQuickView();
+    };
+  } else {
+    if (cartActions) cartActions.style.display = "none";
+    if (quoteActions) quoteActions.style.display = "flex";
+    const waBtn = document.getElementById("qvWhatsappBtn");
+    const offLink = document.getElementById("qvOfficialLink");
+    if (waBtn) {
+      const msg = encodeURIComponent(`Hello Yorker Tools Centre, I want wholesale quote & dealer pricing for: ${p.name}`);
+      waBtn.href = `https://wa.me/919999118454?text=${msg}`;
+    }
+    if (offLink) {
+      offLink.href = p.permalink || "https://yorkertoolscentre.com/";
+      offLink.style.display = p.permalink ? "inline-flex" : "none";
+    }
+  }
 
   quickViewModal.classList.add("open");
 }
@@ -716,7 +546,33 @@ function pauseSlider() {
 function setupSearch() {
   const searchInput = document.getElementById("siteSearchInput");
   const suggestionsBox = document.getElementById("searchSuggestions");
+  const inlineSearch = document.getElementById("catalogSearchInput");
+
+  if (inlineSearch) {
+    inlineSearch.addEventListener("input", (e) => {
+      catalogSearchQuery = e.target.value.trim();
+      renderProducts(currentCategory, currentSort, true);
+    });
+  }
+
   if (!searchInput || !suggestionsBox) return;
+
+  const searchForm = searchInput.closest("form");
+  if (searchForm) {
+    searchForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const val = searchInput.value.trim();
+      catalogSearchQuery = val;
+      if (inlineSearch) inlineSearch.value = val;
+      suggestionsBox.style.display = "none";
+      renderProducts("all", currentSort, true);
+      document.querySelectorAll(".filter-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.category === "all");
+      });
+      const prodSec = document.getElementById("products");
+      if (prodSec) prodSec.scrollIntoView({ behavior: "smooth" });
+    });
+  }
 
   searchInput.addEventListener("input", (e) => {
     const val = e.target.value.toLowerCase().trim();
@@ -725,12 +581,7 @@ function setupSearch() {
       return;
     }
 
-    const matches = PRODUCTS.filter(p => 
-      p.name.toLowerCase().includes(val) || 
-      p.category.toLowerCase().includes(val) || 
-      p.series.toLowerCase().includes(val) ||
-      (p.quickSpecs || []).some(s => s.toLowerCase().includes(val))
-    ).slice(0, 5);
+    const matches = PRODUCTS.filter(p => matchesQuery(p, val)).slice(0, 8);
 
     if (matches.length === 0) {
       suggestionsBox.innerHTML = `<div style="padding:14px;font-size:13px;color:#64748b;">No products found for "${val}"</div>`;
@@ -744,7 +595,7 @@ function setupSearch() {
             <div style="font-size:13.5px;font-weight:700;color:#0f172a;font-family:var(--font-display);">${m.name}</div>
             <div style="font-size:12px;color:#64748b;">${m.series}</div>
           </div>
-          <div style="font-size:13.5px;color:#d32f2f;font-weight:800;font-family:var(--font-display);">${formatINR(m.price)}</div>
+          <div style="font-size:13px;color:#d32f2f;font-weight:800;font-family:var(--font-display);">${m.price > 0 ? formatINR(m.price) : 'Quote'}</div>
         </div>
       `).join("");
     }
@@ -930,6 +781,7 @@ function initGSAPAnimations() {
 
 // Initializer
 document.addEventListener("DOMContentLoaded", () => {
+  updateFilterTabCounts();
   renderProducts();
   renderCart();
   updateWishlistBadges();
