@@ -760,6 +760,8 @@
             <li><a href="javascript:void(0)" onclick="openInfoModal('Warranty &amp; Spare Replacement', 'Full spare parts support available including genuine armatures, carbon brushes, switches, gearboxes, and repair guidance through Yorker Tools Centre Delhi (+91 99991 18454).')">Warranty &amp; Replacement</a></li>
             <li><a href="?page=dealers" onclick="return navigateTo('dealers', event)">Wholesale &amp; Dealer Enquiry</a></li>
             <li><a href="?page=careers" onclick="return navigateTo('careers', event)">Careers at Yorker</a></li>
+            <li><a href="javascript:void(0)" onclick="openInfoModal('Payment Security', 'Safe and transparent wholesale &amp; retail ordering via UPI, Bank Transfer (NEFT/RTGS), Cards, and NetBanking with official GST billing.')">Payment Security</a></li>
+            <li><a href="javascript:void(0)" onclick="openInfoModal('Privacy Policy', 'Your contact and business details are strictly protected and used only to fulfill dealer enquiries, quotations, and dispatches. We never sell or share customer data.')">Privacy Policy</a></li>
             <li><a href="?page=contact" onclick="return navigateTo('contact', event)">Contact Showroom</a></li>
           </ul>
         </div>
@@ -892,90 +894,6 @@
       </div>
     </div>
   </div>
-
-  <!-- Dealer Locator Modal -->
-  <div class="modal-overlay" id="dealerModal" onclick="if(event.target===this) closeDealerModal()">
-    <div class="modal-content" style="max-width:680px;">
-      <button class="modal-close" onclick="closeDealerModal()">✕</button>
-      <h3 style="font-size:22px;font-weight:900;margin-bottom:6px;font-family:var(--font-display);">📍 Yorker Outlets & Dealer Network</h3>
-      <p style="font-size:14px;color:#64748b;margin-bottom:20px;">Find genuine Yorker power tools, Googly series grinders, and abrasives at authorized outlets.</p>
-
-      <div style="margin-bottom:20px;">
-        <input type="text" id="dealerSearchInput" placeholder="Filter by City or State (e.g. Delhi, Chawri Bazar, Mumbai, Faridabad)..." 
-               style="width:100%;padding:13px 18px;border-radius:10px;border:1.5px solid #cbd5e1;font-size:14px;outline:none;font-family:inherit;">
-      </div>
-
-      <div id="dealerListContainer" style="max-height:360px;overflow-y:auto;padding-right:4px;">
-        <!-- Filled by JS -->
-      </div>
-    </div>
-  </div>
-
-  <!-- Careers Modal (Native Dialog) -->
-  <dialog id="careerModal" class="yorker-dialog" aria-labelledby="careerModalTitle" closedby="any">
-    <div class="yorker-dialog-inner">
-      <button type="button" class="modal-close" onclick="closeCareerModal()" aria-label="Close careers modal">✕</button>
-      <div class="career-header">
-        <span class="career-badge">We Are Hiring</span>
-        <h1 id="careerModalTitle" class="career-title">Careers at Yorker Tools Centre</h1>
-        <p class="career-subtitle">Build your career with one of India's trusted industrial Power Tools &amp; Hand Tools brands based in Chawri Bazar, New Delhi.</p>
-      </div>
-
-      <div class="career-roles-grid" aria-label="Open positions">
-        <button type="button" class="career-role-card active" onclick="selectCareerRole(this, 'Field Sales & Territory Manager')">
-          <strong>Field Sales &amp; Territory Manager</strong>
-          <span>B2B Dealer Network • North &amp; Pan-India</span>
-        </button>
-        <button type="button" class="career-role-card" onclick="selectCareerRole(this, 'Dealer Coordination Executive')">
-          <strong>Dealer Coordination Executive</strong>
-          <span>Chawri Bazar Office • Full Time</span>
-        </button>
-        <button type="button" class="career-role-card" onclick="selectCareerRole(this, 'Warehouse & Dispatch Supervisor')">
-          <strong>Warehouse &amp; Dispatch Supervisor</strong>
-          <span>Delhi Fulfillment Hub • Full Time</span>
-        </button>
-        <button type="button" class="career-role-card" onclick="selectCareerRole(this, 'E-Commerce & Catalog Executive')">
-          <strong>E-Commerce &amp; Catalog Executive</strong>
-          <span>Digital Sales &amp; Operations • Delhi</span>
-        </button>
-      </div>
-
-      <form id="careerForm" class="career-form" onsubmit="submitCareerApplication(event)">
-        <div class="career-form-grid">
-          <div class="career-field">
-            <label for="careerName">Full Name *</label>
-            <input type="text" id="careerName" name="name" required placeholder="Enter your full name" autocomplete="name" autofocus>
-          </div>
-          <div class="career-field">
-            <label for="careerPhone">Phone / WhatsApp *</label>
-            <input type="tel" id="careerPhone" name="phone" required placeholder="+91 98XXX XXXXX" autocomplete="tel">
-          </div>
-          <div class="career-field">
-            <label for="careerEmail">Email Address *</label>
-            <input type="email" id="careerEmail" name="email" required placeholder="you@example.com" autocomplete="email">
-          </div>
-          <div class="career-field">
-            <label for="careerRole">Position Applied For *</label>
-            <select id="careerRole" name="role" required>
-              <option value="Field Sales & Territory Manager">Field Sales &amp; Territory Manager</option>
-              <option value="Dealer Coordination Executive">Dealer Coordination Executive</option>
-              <option value="Warehouse & Dispatch Supervisor">Warehouse &amp; Dispatch Supervisor</option>
-              <option value="E-Commerce & Catalog Executive">E-Commerce &amp; Catalog Executive</option>
-              <option value="Other / General Application">Other / General Application</option>
-            </select>
-          </div>
-        </div>
-        <div class="career-field" style="margin-top:12px;">
-          <label for="careerMessage">Experience / City &amp; Resume Summary</label>
-          <textarea id="careerMessage" name="message" rows="3" placeholder="Share your years of experience in hardware/power tools, current city, or portfolio link..."></textarea>
-        </div>
-        <div class="career-actions">
-          <button type="submit" class="btn btn-primary" style="flex:1;justify-content:center;">Send via WhatsApp HR</button>
-          <a href="mailto:Sales@yorkertoolscentre.com?subject=Career%20Application%20-%20Yorker%20Tools%20Centre" class="btn btn-secondary" style="color:var(--dark);border-color:var(--border);justify-content:center;">Email Resume</a>
-        </div>
-      </form>
-    </div>
-  </dialog>
 
   <!-- Info / Policy / Checkout Modal (Native Dialog) -->
   <dialog id="infoModal" class="yorker-dialog info-dialog" aria-labelledby="infoModalTitle" closedby="any">

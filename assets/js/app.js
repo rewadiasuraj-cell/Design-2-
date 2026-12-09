@@ -34,7 +34,6 @@ const shippingFill = document.getElementById("shippingFill");
 const shippingText = document.getElementById("shippingText");
 const productsGrid = document.getElementById("productsGrid");
 const quickViewModal = document.getElementById("quickViewModal");
-const dealerModal = document.getElementById("dealerModal");
 const toastContainer = document.getElementById("toastContainer");
 
 function formatINR(val) {
@@ -137,7 +136,7 @@ function getPageMeta(pageKey) {
   return { key: mapped, meta: PAGE_META[mapped] || PAGE_META["all"] };
 }
 
-function updateActiveNavLink(navKey) {
+function updateActiveNavLink(navKey, pageKey = navKey) {
   document.querySelectorAll("#siteNav .nav-item").forEach(li => {
     const isMatch = (li.dataset.nav || "").toLowerCase() === navKey;
     li.classList.toggle("active", isMatch);
@@ -147,10 +146,13 @@ function updateActiveNavLink(navKey) {
       else link.removeAttribute("aria-current");
     }
   });
+  const bottomTarget = pageKey === "wishlist"
+    ? "wishlist"
+    : (pageKey === "home" ? "home" : "all");
   document.querySelectorAll(".mobile-bottom-nav .bottom-nav-item").forEach(item => {
     const key = item.dataset.bottomNav;
     if (!key) return;
-    item.classList.toggle("active", key === navKey || (navKey === "all" && key === "all") || (navKey === "wishlist" && key === "wishlist"));
+    item.classList.toggle("active", key === bottomTarget);
   });
 }
 
@@ -213,7 +215,7 @@ function navigateTo(pageKey, e = null, options = {}) {
   }
 
   document.title = meta.title;
-  updateActiveNavLink(isCatalogPage ? (PAGE_META[key]?.nav || "all") : meta.nav);
+  updateActiveNavLink(isCatalogPage ? (PAGE_META[key]?.nav || "all") : meta.nav, key);
 
   if (isHome) {
     catalogSearchQuery = "";
@@ -272,6 +274,9 @@ function navigateTo(pageKey, e = null, options = {}) {
     el.style.opacity = "1";
     el.style.transform = "none";
   });
+  if ((isHome || isAbout) && window.ScrollTrigger) {
+    try { ScrollTrigger.refresh(); } catch (_) {}
+  }
 
   if (!options.skipPushState && window.history && window.history.pushState) {
     let url = window.location.pathname;
@@ -681,15 +686,9 @@ function closeQuickView() {
 function openDealerModal() {
   navigateTo("dealers");
 }
-function closeDealerModal() {
-  if (dealerModal) dealerModal.classList.remove("open");
-}
 function renderDealers(query = "") {
-  const containers = [
-    document.getElementById("dealerListContainer"),
-    document.getElementById("dealerPageListContainer")
-  ].filter(Boolean);
-  if (containers.length === 0) return;
+  const container = document.getElementById("dealerPageListContainer");
+  if (!container) return;
 
   const q = query.toLowerCase().trim();
   const filtered = DEALERS.filter(d => 
@@ -698,7 +697,7 @@ function renderDealers(query = "") {
     d.name.toLowerCase().includes(q)
   );
 
-  const html = filtered.length === 0
+  container.innerHTML = filtered.length === 0
     ? `<p style="padding:20px;text-align:center;color:#64748b;grid-column:1/-1;">No outlets found for "${query}". Call our Chawri Bazar Delhi Head Office directly at +91 99991 18454.</p>`
     : filtered.map(d => `
       <div class="dealer-card" style="background:#f8fafc;padding:18px;border-radius:12px;border:1px solid #e2e8f0;transition:var(--transition);" onmouseover="this.style.borderColor='#cbd5e1'" onmouseout="this.style.borderColor='#e2e8f0'">
@@ -710,25 +709,13 @@ function renderDealers(query = "") {
         <a href="tel:${d.phone.replace(/[^0-9]/g, '')}" style="color:#d32f2f;font-weight:700;font-size:13.5px;display:inline-flex;align-items:center;gap:4px;">📞 Call Store: ${d.phone}</a>
       </div>
     `).join("");
-
-  containers.forEach(c => { c.innerHTML = html; });
 }
 
 function openCareerModal() {
   navigateTo("careers");
 }
 
-function closeCareerModal() {
-  const modal = document.getElementById("careerModal");
-  if (!modal) return;
-  if (typeof modal.close === "function" && modal.open) {
-    modal.close();
-  } else {
-    modal.removeAttribute("open");
-  }
-}
-
-function selectCareerRole(btn, roleName, selectId = "careerRole") {
+function selectCareerRole(btn, roleName, selectId = "careerPageRole") {
   const scope = btn ? btn.closest(".career-roles-grid") : document;
   (scope || document).querySelectorAll(".career-role-card").forEach(c => c.classList.remove("active"));
   if (btn) btn.classList.add("active");
@@ -762,14 +749,13 @@ function closeInfoModal() {
   }
 }
 
-function submitCareerApplication(e, mode = "modal") {
+function submitCareerApplication(e) {
   e.preventDefault();
-  const isPage = mode === "page";
-  const name = document.getElementById(isPage ? "careerPageName" : "careerName")?.value.trim() || "";
-  const phone = document.getElementById(isPage ? "careerPagePhone" : "careerPhone")?.value.trim() || "";
-  const email = document.getElementById(isPage ? "careerPageEmail" : "careerEmail")?.value.trim() || "";
-  const role = document.getElementById(isPage ? "careerPageRole" : "careerRole")?.value || "";
-  const msg = document.getElementById(isPage ? "careerPageMessage" : "careerMessage")?.value.trim() || "";
+  const name = document.getElementById("careerPageName")?.value.trim() || "";
+  const phone = document.getElementById("careerPagePhone")?.value.trim() || "";
+  const email = document.getElementById("careerPageEmail")?.value.trim() || "";
+  const role = document.getElementById("careerPageRole")?.value || "";
+  const msg = document.getElementById("careerPageMessage")?.value.trim() || "";
 
   const waText = encodeURIComponent(
     `Hello Yorker Tools Centre HR Team,\n\nI would like to apply for: ${role}\nName: ${name}\nPhone: ${phone}\nEmail: ${email}${msg ? `\nNotes: ${msg}` : ""}`
@@ -777,10 +763,8 @@ function submitCareerApplication(e, mode = "modal") {
   window.open(`https://wa.me/919999118454?text=${waText}`, "_blank", "noopener");
   showToast(`Application prepared for ${role}! Redirecting to WhatsApp HR.`);
   e.target.reset();
-  const roleSelectId = isPage ? "careerPageRole" : "careerRole";
-  const firstRoleCard = e.target.closest(".page-panel, .yorker-dialog")?.querySelector(".career-role-card");
-  if (firstRoleCard) selectCareerRole(firstRoleCard, "Field Sales & Territory Manager", roleSelectId);
-  if (!isPage) closeCareerModal();
+  const firstRoleCard = e.target.closest(".page-panel")?.querySelector(".career-role-card");
+  if (firstRoleCard) selectCareerRole(firstRoleCard, "Field Sales & Territory Manager", "careerPageRole");
 }
 
 function submitContactEnquiry(e) {
@@ -1189,15 +1173,13 @@ document.addEventListener("DOMContentLoaded", () => {
     sliderSection.addEventListener("mouseleave", startSlider);
   }
 
-  // Dealer Search (both modal & dedicated Dealers page)
-  ["dealerSearchInput", "dealerPageSearchInput"].forEach(inputId => {
-    const el = document.getElementById(inputId);
-    if (el) {
-      el.addEventListener("input", (e) => {
-        renderDealers(e.target.value);
-      });
-    }
-  });
+  // Dealer Search (dedicated Dealers page)
+  const dealerSearchEl = document.getElementById("dealerPageSearchInput");
+  if (dealerSearchEl) {
+    dealerSearchEl.addEventListener("input", (e) => {
+      renderDealers(e.target.value);
+    });
+  }
 
   // Close overlays on Escape & polyfill closedby="any" light dismiss where needed
   document.addEventListener("keydown", (e) => {
@@ -1205,7 +1187,6 @@ document.addEventListener("DOMContentLoaded", () => {
       closeMobileMenu();
       closeCart();
       closeQuickView();
-      closeDealerModal();
     }
   });
 
