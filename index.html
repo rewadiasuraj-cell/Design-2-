@@ -23,7 +23,8 @@
       </div>
       <div class="announcement-links">
         <a href="tel:9999118454">📞 Call: +91 99991 18454</a>
-        <a href="javascript:void(0)" onclick="openDealerModal()">📍 Chawri Bazar Delhi Store</a>
+        <a href="?page=dealers" onclick="return navigateTo('dealers', event)">📍 Chawri Bazar Delhi Store</a>
+        <a href="?page=careers" onclick="return navigateTo('careers', event)">💼 Careers</a>
         <a href="mailto:Sales@yorkertoolscentre.com">✉️ Sales@yorkertoolscentre.com</a>
       </div>
     </div>
@@ -32,14 +33,15 @@
   <!-- Mobile Nav Overlay Backdrop -->
   <div class="mobile-nav-overlay" id="mobileNavOverlay" onclick="closeMobileMenu()"></div>
 
-  <!-- Sticky Header -->
-  <header class="site-header">
+  <!-- Sticky Header (wrapped so mobile nav drawer sits in root stacking context) -->
+  <div class="desktop-sticky-wrap">
+    <header class="site-header">
     <div class="container">
       <div class="header-main">
         <button class="menu-toggle" onclick="toggleMobileMenu()" aria-label="Toggle menu">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
         </button>
-        <a href="/" class="logo-container">
+        <a href="?page=home" class="logo-container" onclick="return navigateTo('home', event)">
           <img src="assets/images/yorker-logo.png" alt="Yorker Tools Centre Logo">
         </a>
 
@@ -56,11 +58,11 @@
 
         <!-- Action Buttons -->
         <div class="header-actions">
-          <button class="action-btn" onclick="openDealerModal()" title="Authorized Outlets">
+          <a href="?page=dealers" class="action-btn" onclick="return navigateTo('dealers', event)" title="Authorized Outlets">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
             <span>Dealers</span>
-          </button>
-          <button class="action-btn" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})" title="Saved Wishlist">
+          </a>
+          <button class="action-btn" onclick="openWishlistView()" title="Saved Wishlist">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
             <span>Wishlist</span>
             <span class="wishlist-badge" id="wishlistBadge">0</span>
@@ -73,9 +75,10 @@
         </div>
       </div>
     </div>
+    </header>
 
     <!-- Navigation Menu (Desktop inline bar & Mobile app drawer) -->
-    <nav class="site-nav" id="siteNav">
+    <nav class="site-nav" id="siteNav" aria-label="Primary">
       <div class="mobile-nav-header">
         <div class="mobile-nav-brand">
           <img src="assets/images/yorker-logo.png" alt="Yorker Logo" style="height:34px;width:auto;">
@@ -86,11 +89,11 @@
 
       <div class="container nav-container">
         <ul class="nav-menu">
-          <li class="nav-item active"><a href="#" class="nav-link" onclick="closeMobileMenu()">Home</a></li>
+          <li class="nav-item active" data-nav="home"><a href="?page=home" class="nav-link" onclick="return navigateTo('home', event)">Home</a></li>
           
-          <li class="nav-item has-dropdown">
+          <li class="nav-item has-dropdown" data-nav="power-tools">
             <div class="nav-link-row">
-              <a href="#products" class="nav-link" onclick="closeMobileMenu(); filterBy('power-tools')">
+              <a href="?page=power-tools" class="nav-link" onclick="return navigateTo('power-tools', event)">
                 Power Tools
               </a>
               <button class="submenu-toggle-btn" onclick="toggleSubmenu(event, this)" aria-label="Toggle Power Tools subcategories">
@@ -98,19 +101,19 @@
               </button>
             </div>
             <div class="dropdown-menu">
-              <a href="#products" class="dropdown-item" onclick="closeMobileMenu(); filterBy('power-tools')">All Power Tools (65)</a>
-              <a href="#products" class="dropdown-item" onclick="closeMobileMenu(); filterBy('yorker-pro-series')">Yorker Pro Series</a>
-              <a href="#products" class="dropdown-item" onclick="closeMobileMenu(); filterBy('yorker-gold-series')">Yorker Gold Series</a>
-              <a href="#products" class="dropdown-item" onclick="closeMobileMenu(); filterBy('yorker-googly-series')">Yorker Googly Series</a>
-              <a href="#products" class="dropdown-item" onclick="closeMobileMenu(); filterBy('diamond-blades')">Diamond Saw Blades (31)</a>
-              <a href="#products" class="dropdown-item" onclick="closeMobileMenu(); filterBy('tct-blades')">TCT Saw Blades (9)</a>
-              <a href="#products" class="dropdown-item" onclick="closeMobileMenu(); filterBy('spares')">Spares &amp; Armatures (9)</a>
+              <a href="?page=power-tools" class="dropdown-item" onclick="return navigateTo('power-tools', event)">All Power Tools (65)</a>
+              <a href="?page=yorker-pro-series" class="dropdown-item" onclick="return navigateTo('yorker-pro-series', event)">Yorker Pro Series</a>
+              <a href="?page=yorker-gold-series" class="dropdown-item" onclick="return navigateTo('yorker-gold-series', event)">Yorker Gold Series</a>
+              <a href="?page=yorker-googly-series" class="dropdown-item" onclick="return navigateTo('yorker-googly-series', event)">Yorker Googly Series</a>
+              <a href="?page=diamond-blades" class="dropdown-item" onclick="return navigateTo('diamond-blades', event)">Diamond Saw Blades (31)</a>
+              <a href="?page=tct-blades" class="dropdown-item" onclick="return navigateTo('tct-blades', event)">TCT Saw Blades (9)</a>
+              <a href="?page=abrasives" class="dropdown-item" onclick="return navigateTo('abrasives', event)">Abrasives &amp; Cut Off Wheels (29)</a>
             </div>
           </li>
 
-          <li class="nav-item has-dropdown">
+          <li class="nav-item has-dropdown" data-nav="cordless">
             <div class="nav-link-row">
-              <a href="#products" class="nav-link" onclick="closeMobileMenu(); filterBy('cordless')">
+              <a href="?page=cordless" class="nav-link" onclick="return navigateTo('cordless', event)">
                 Cordless Tools
               </a>
               <button class="submenu-toggle-btn" onclick="toggleSubmenu(event, this)" aria-label="Toggle Cordless subcategories">
@@ -118,62 +121,83 @@
               </button>
             </div>
             <div class="dropdown-menu">
-              <a href="#products" class="dropdown-item" onclick="closeMobileMenu(); filterBy('cordless')">21V Cordless Drills</a>
-              <a href="#products" class="dropdown-item" onclick="closeMobileMenu(); filterBy('cordless')">Brushless Power Wrenches</a>
-              <a href="#products" class="dropdown-item" onclick="closeMobileMenu(); filterBy('cordless')">Cordless Angle Grinders</a>
-              <a href="#products" class="dropdown-item" onclick="closeMobileMenu(); filterBy('cordless')">Tile Vibration Machines</a>
-              <a href="#products" class="dropdown-item" onclick="closeMobileMenu(); filterBy('cordless')">Cordless Blowers & Chainsaws</a>
+              <a href="?page=cordless" class="dropdown-item" onclick="return navigateTo('cordless', event)">All 21V Cordless Power Tools</a>
+              <a href="?page=cordless" class="dropdown-item" onclick="return navigateTo('cordless', event)">21V Cordless Drills</a>
+              <a href="?page=cordless" class="dropdown-item" onclick="return navigateTo('cordless', event)">Brushless Power Wrenches</a>
+              <a href="?page=cordless" class="dropdown-item" onclick="return navigateTo('cordless', event)">Cordless Angle Grinders</a>
+              <a href="?page=cordless" class="dropdown-item" onclick="return navigateTo('cordless', event)">Tile Vibration Machines</a>
             </div>
           </li>
 
-          <li class="nav-item has-dropdown">
+          <li class="nav-item" data-nav="measuring">
+            <a href="?page=measuring" class="nav-link" onclick="return navigateTo('measuring', event)">Measuring Tapes</a>
+          </li>
+
+          <li class="nav-item" data-nav="spirit-level">
+            <a href="?page=spirit-level" class="nav-link" onclick="return navigateTo('spirit-level', event)">Spirit Levels</a>
+          </li>
+
+          <li class="nav-item" data-nav="handtools">
+            <a href="?page=handtools" class="nav-link" onclick="return navigateTo('handtools', event)">Hand Tools</a>
+          </li>
+
+          <li class="nav-item" data-nav="gardening">
+            <a href="?page=gardening" class="nav-link" onclick="return navigateTo('gardening', event)">Gardening Tools</a>
+          </li>
+
+          <li class="nav-item has-dropdown" data-nav="accessories">
             <div class="nav-link-row">
-              <a href="#products" class="nav-link" onclick="closeMobileMenu(); filterBy('abrasives')">
-                Abrasives
+              <a href="?page=accessories" class="nav-link" onclick="return navigateTo('accessories', event)">
+                Accessories
               </a>
-              <button class="submenu-toggle-btn" onclick="toggleSubmenu(event, this)" aria-label="Toggle Abrasives subcategories">
+              <button class="submenu-toggle-btn" onclick="toggleSubmenu(event, this)" aria-label="Toggle Accessories subcategories">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
               </button>
             </div>
             <div class="dropdown-menu">
-              <a href="#products" class="dropdown-item" onclick="closeMobileMenu(); filterBy('abrasives')">Cut Off Wheels</a>
-              <a href="#products" class="dropdown-item" onclick="closeMobileMenu(); filterBy('abrasives')">Grinding Wheels (GC Wheel)</a>
-              <a href="#products" class="dropdown-item" onclick="closeMobileMenu(); filterBy('abrasives')">Zirconia Flap Discs</a>
-              <a href="#products" class="dropdown-item" onclick="closeMobileMenu(); filterBy('abrasives')">Fiber Discs & Velcro Paper</a>
-              <a href="#products" class="dropdown-item" onclick="closeMobileMenu(); filterBy('abrasives')">Felt Buff & Polishing Pads</a>
+              <a href="?page=accessories" class="dropdown-item" onclick="return navigateTo('accessories', event)">Power Tool Accessories &amp; Bits</a>
+              <a href="?page=abrasives" class="dropdown-item" onclick="return navigateTo('abrasives', event)">Abrasives &amp; Polishing</a>
+              <a href="?page=spares" class="dropdown-item" onclick="return navigateTo('spares', event)">Spares &amp; Armatures (9)</a>
+              <a href="?page=other-brands" class="dropdown-item" onclick="return navigateTo('other-brands', event)">Other Brands (16)</a>
             </div>
           </li>
 
-          <li class="nav-item">
-            <a href="#products" class="nav-link" onclick="closeMobileMenu(); filterBy('measuring')">Measuring Tools</a>
+          <li class="nav-item highlight" data-nav="dealers">
+            <a href="?page=dealers" onclick="return navigateTo('dealers', event)" class="nav-link">Dealers</a>
           </li>
 
-          <li class="nav-item">
-            <a href="#products" class="nav-link" onclick="closeMobileMenu(); filterBy('handtools')">Hand &amp; Garden</a>
+          <li class="nav-item" data-nav="contact">
+            <a href="?page=contact" class="nav-link" onclick="return navigateTo('contact', event)">Contact</a>
           </li>
 
-          <li class="nav-item">
-            <a href="#products" class="nav-link" onclick="closeMobileMenu(); filterBy('accessories')">Accessories &amp; Agriculture</a>
-          </li>
-
-          <li class="nav-item">
-            <a href="#about" class="nav-link" onclick="closeMobileMenu()">About Us</a>
-          </li>
-
-          <li class="nav-item highlight">
-            <a href="javascript:void(0)" onclick="closeMobileMenu(); openDealerModal()" class="nav-link">Authorized Dealers</a>
-          </li>
-
-          <li class="nav-item">
-            <a href="#contact" class="nav-link" onclick="closeMobileMenu()">Contact Us</a>
+          <li class="nav-item mobile-only-nav-item" data-nav="careers">
+            <a href="?page=careers" class="nav-link" onclick="return navigateTo('careers', event)">Careers at Yorker</a>
           </li>
         </ul>
       </div>
     </nav>
-  </header>
+  </div>
+
+  <!-- Dedicated Sub-Page Breadcrumb & Hero Banner (shown on separate pages) -->
+  <section id="pageHeaderBanner" class="page-header-banner" hidden>
+    <div class="container">
+      <div class="page-header-inner">
+        <div>
+          <nav class="page-breadcrumb" aria-label="Breadcrumb">
+            <a href="?page=home" onclick="return navigateTo('home', event)">Home</a>
+            <span>/</span>
+            <span id="pageBreadcrumbCurrent">Catalog</span>
+          </nav>
+          <h1 id="pageHeaderTitle" class="page-header-title">Yorker Catalog</h1>
+          <p id="pageHeaderDesc" class="page-header-desc"></p>
+        </div>
+        <a href="?page=home" class="btn page-back-btn" onclick="return navigateTo('home', event)">← Back to Home</a>
+      </div>
+    </div>
+  </section>
 
   <!-- Hero Slideshow with Responsive Banners -->
-  <section class="hero-slider-section">
+  <section class="hero-slider-section" id="homeHeroSection">
     <div class="slider-container" id="heroSlider">
       
       <!-- Slide 1 -->
@@ -186,8 +210,8 @@
               <span class="slide-title-compact">मजबूत टूल्स, असली ताकत</span>
             </div>
             <div class="slide-btns">
-              <button class="btn btn-primary" onclick="filterBy('power-tools')">Explore Power Tools</button>
-              <button class="btn btn-secondary" onclick="openDealerModal()">Chawri Bazar Store</button>
+              <button class="btn btn-primary" onclick="navigateTo('power-tools')">Explore Power Tools</button>
+              <button class="btn btn-secondary" onclick="navigateTo('dealers')">Chawri Bazar Store</button>
             </div>
           </div>
         </div>
@@ -203,8 +227,8 @@
               <span class="slide-title-compact">Next-Gen Cordless Power</span>
             </div>
             <div class="slide-btns">
-              <button class="btn btn-primary" onclick="filterBy('cordless')">Shop Cordless Tools</button>
-              <button class="btn btn-secondary" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">View All Tools</button>
+              <button class="btn btn-primary" onclick="navigateTo('cordless')">Shop Cordless Tools</button>
+              <button class="btn btn-secondary" onclick="navigateTo('all')">View All Tools</button>
             </div>
           </div>
         </div>
@@ -217,11 +241,11 @@
           <div class="slide-content">
             <div class="slide-tag-group">
               <span class="slide-tag">Industrial Abrasives</span>
-              <span class="slide-title-compact">High Speed Cutting & Grinding</span>
+              <span class="slide-title-compact">High Speed Cutting &amp; Grinding</span>
             </div>
             <div class="slide-btns">
-              <button class="btn btn-primary" onclick="filterBy('abrasives')">Discover Abrasives</button>
-              <button class="btn btn-secondary" onclick="openDealerModal()">Locate Dealers</button>
+              <button class="btn btn-primary" onclick="navigateTo('abrasives')">Discover Abrasives</button>
+              <button class="btn btn-secondary" onclick="navigateTo('dealers')">Locate Dealers</button>
             </div>
           </div>
         </div>
@@ -240,7 +264,7 @@
   </section>
 
   <!-- Features / Trust Strip -->
-  <section class="features-strip">
+  <section class="features-strip" id="homeFeaturesSection">
     <div class="container">
       <div class="features-grid">
         <div class="feature-item">
@@ -318,7 +342,7 @@
           <div class="section-tag">Direct From Manufacturer</div>
           <h2 class="section-title">Select Product by Category</h2>
         </div>
-        <a href="#products" class="view-all-link">
+        <a href="?page=all" class="view-all-link" onclick="return navigateTo('all', event)">
           Browse All Yorker Products
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
         </a>
@@ -326,7 +350,7 @@
 
       <div class="categories-grid">
         <!-- 1. Googly Series -->
-        <a href="#products" onclick="filterBy('Googly Series')" class="category-card">
+        <a href="?page=yorker-googly-series" onclick="return navigateTo('yorker-googly-series', event)" class="category-card">
           <div class="category-img-wrapper">
             <img src="assets/images/cat-googly.webp" alt="Yorker Googly Series" loading="lazy">
           </div>
@@ -337,7 +361,7 @@
         </a>
 
         <!-- 2. Cordless Tools -->
-        <a href="#products" onclick="filterBy('cordless')" class="category-card">
+        <a href="?page=cordless" onclick="return navigateTo('cordless', event)" class="category-card">
           <div class="category-img-wrapper">
             <img src="assets/images/cat-cordless.webp" alt="Cordless Power Tools" loading="lazy">
           </div>
@@ -348,18 +372,18 @@
         </a>
 
         <!-- 3. Abrasives -->
-        <a href="#products" onclick="filterBy('abrasives')" class="category-card">
+        <a href="?page=abrasives" onclick="return navigateTo('abrasives', event)" class="category-card">
           <div class="category-img-wrapper">
             <img src="assets/images/cat-abrasive.webp" alt="Abrasives & Wheels" loading="lazy">
           </div>
           <div class="category-body">
-            <span class="category-name">Abrasives & Cut Off Wheels</span>
+            <span class="category-name">Abrasives &amp; Cut Off Wheels</span>
             <span class="category-arrow">→</span>
           </div>
         </a>
 
         <!-- 4. Diamond Saw Blades -->
-        <a href="#products" onclick="filterBy('diamond-blades')" class="category-card">
+        <a href="?page=diamond-blades" onclick="return navigateTo('diamond-blades', event)" class="category-card">
           <div class="category-img-wrapper">
             <img src="assets/images/cat-diamond-saw.jpg" alt="Diamond Saw Blades" loading="lazy">
           </div>
@@ -370,7 +394,7 @@
         </a>
 
         <!-- 5. TCT Saw Blades -->
-        <a href="#products" onclick="filterBy('tct-blades')" class="category-card">
+        <a href="?page=tct-blades" onclick="return navigateTo('tct-blades', event)" class="category-card">
           <div class="category-img-wrapper">
             <img src="assets/images/cat-tct.webp" alt="TCT Saw Blades" loading="lazy">
           </div>
@@ -381,9 +405,9 @@
         </a>
 
         <!-- 6. Measuring Tools -->
-        <a href="#products" onclick="filterBy('measuring')" class="category-card">
+        <a href="?page=measuring" onclick="return navigateTo('measuring', event)" class="category-card">
           <div class="category-img-wrapper">
-            <img src="assets/images/cat-measuring.webp" alt="Measuring Tapes & Tools" loading="lazy">
+            <img src="assets/images/products/prod-6876.jpg" alt="Measuring Tapes & Laser Distance Meters" loading="lazy">
           </div>
           <div class="category-body">
             <span class="category-name">Measuring Tapes &amp; Meters</span>
@@ -392,7 +416,7 @@
         </a>
 
         <!-- 7. Power Tools & Heavy Grinders -->
-        <a href="#products" onclick="filterBy('power-tools')" class="category-card">
+        <a href="?page=power-tools" onclick="return navigateTo('power-tools', event)" class="category-card">
           <div class="category-img-wrapper">
             <img src="assets/images/cat-power-tools.jpg" alt="Power Tools & Hammer Drills" loading="lazy">
           </div>
@@ -402,30 +426,30 @@
           </div>
         </a>
 
-        <!-- 8. Hand & Garden Tools -->
-        <a href="#products" onclick="filterBy('handtools')" class="category-card">
+        <!-- 8. Hand Tools -->
+        <a href="?page=handtools" onclick="return navigateTo('handtools', event)" class="category-card">
           <div class="category-img-wrapper">
-            <img src="assets/images/cat-handtools.webp" alt="Hand & Garden Tools" loading="lazy">
+            <img src="assets/images/products/prod-7635.png" alt="Hand Tools Collection" loading="lazy">
           </div>
           <div class="category-body">
-            <span class="category-name">Hand &amp; Garden Tools</span>
+            <span class="category-name">Hand Tools</span>
             <span class="category-arrow">→</span>
           </div>
         </a>
 
         <!-- 9. Spirit Levels -->
-        <a href="#products" onclick="filterBy('spirit-level')" class="category-card">
+        <a href="?page=spirit-level" onclick="return navigateTo('spirit-level', event)" class="category-card">
           <div class="category-img-wrapper">
             <img src="assets/images/cat-levels.jpg" alt="Spirit Levels Pro Series" loading="lazy">
           </div>
           <div class="category-body">
-            <span class="category-name">Spirit Levels (Pro Series)</span>
+            <span class="category-name">Spirit Levels (Pro &amp; PVC)</span>
             <span class="category-arrow">→</span>
           </div>
         </a>
 
         <!-- 10. Accessories & Drill Bits -->
-        <a href="#products" onclick="filterBy('accessories')" class="category-card">
+        <a href="?page=accessories" onclick="return navigateTo('accessories', event)" class="category-card">
           <div class="category-img-wrapper">
             <img src="assets/images/cat-accessories.jpg" alt="Accessories & SDS Drill Bits" loading="lazy">
           </div>
@@ -435,19 +459,19 @@
           </div>
         </a>
 
-        <!-- 11. Agriculture Machines -->
-        <a href="#products" onclick="filterBy('agriculture')" class="category-card">
+        <!-- 11. Gardening Tools -->
+        <a href="?page=gardening" onclick="return navigateTo('gardening', event)" class="category-card">
           <div class="category-img-wrapper">
-            <img src="assets/images/cat-agricultural.jpg" alt="Agriculture Machines & Sprayers" loading="lazy">
+            <img src="assets/images/prod-garden-set.png" alt="Gardening Tools & Pruning Saws" loading="lazy">
           </div>
           <div class="category-body">
-            <span class="category-name">Agriculture Machines</span>
+            <span class="category-name">Gardening Tools</span>
             <span class="category-arrow">→</span>
           </div>
         </a>
 
         <!-- 12. Spares & Carbon Brushes -->
-        <a href="#products" onclick="filterBy('spares')" class="category-card">
+        <a href="?page=spares" onclick="return navigateTo('spares', event)" class="category-card">
           <div class="category-img-wrapper">
             <img src="assets/images/cat-spares.jpg" alt="Spares & Carbon Brushes" loading="lazy">
           </div>
@@ -478,10 +502,11 @@
           <button class="filter-btn" data-category="diamond-blades">Diamond Blades</button>
           <button class="filter-btn" data-category="tct-blades">TCT Blades</button>
           <button class="filter-btn" data-category="abrasives">Abrasives</button>
+          <button class="filter-btn" data-category="measuring">Measuring Tapes &amp; Meters</button>
+          <button class="filter-btn" data-category="spirit-level">Spirit Levels</button>
           <button class="filter-btn" data-category="handtools">Hand Tools</button>
-          <button class="filter-btn" data-category="measuring">Measuring</button>
+          <button class="filter-btn" data-category="gardening">Gardening Tools</button>
           <button class="filter-btn" data-category="accessories">Accessories &amp; Bits</button>
-          <button class="filter-btn" data-category="agriculture">Agriculture</button>
           <button class="filter-btn" data-category="spares">Spares</button>
           <button class="filter-btn" data-category="other-brands">Other Brands</button>
         </div>
@@ -516,8 +541,159 @@
     </div>
   </section>
 
+  <!-- Dedicated Dealers Page -->
+  <section id="dealersPage" class="dedicated-page-section" hidden>
+    <div class="container">
+      <div class="page-panel">
+        <div class="dealer-page-top">
+          <div>
+            <h2>📍 Yorker Outlets &amp; Authorized Dealer Network</h2>
+            <p>Find genuine Yorker power tools, Googly series grinders, spirit levels, and abrasives at authorized outlets across India.</p>
+          </div>
+          <a href="https://wa.me/919999118454?text=Hello%20Yorker%20Tools%20Centre,%20I%20want%20to%20enquire%20about%20Authorized%20Dealership." target="_blank" rel="noopener" class="btn btn-primary" style="background:#16a34a;">Apply for Dealership on WhatsApp</a>
+        </div>
+        <div style="margin-bottom:20px;">
+          <input type="text" id="dealerPageSearchInput" placeholder="Filter by City or State (e.g. Delhi, Chawri Bazar, Mumbai, Faridabad)..."
+                 style="width:100%;padding:13px 18px;border-radius:10px;border:1.5px solid #cbd5e1;font-size:14px;outline:none;font-family:inherit;">
+        </div>
+        <div id="dealerPageListContainer" class="dealer-cards-grid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dedicated Contact Page -->
+  <section id="contactPage" class="dedicated-page-section" hidden>
+    <div class="container">
+      <div class="contact-page-grid">
+        <div class="page-panel">
+          <span class="career-badge">Direct Factory Showroom</span>
+          <h2 style="font-family:var(--font-display);font-size:24px;font-weight:900;color:var(--dark);margin-bottom:10px;">Yorker Tools Centre — New Delhi</h2>
+          <p style="font-size:14px;color:var(--text-muted);margin-bottom:20px;">Reach out for retail purchases, wholesale rates, dealer onboarding, spare parts, or industrial bulk orders.</p>
+          <div class="contact-info-list">
+            <div class="contact-info-row">
+              <strong>Head Office &amp; Showroom:</strong>
+              <span>5093, Gali Phatak Bans Wali, Sirkiwalan, Lal Kuan, Chawri Bazar, Delhi, 110006</span>
+            </div>
+            <div class="contact-info-row">
+              <strong>Sales &amp; Helpline:</strong>
+              <a href="tel:9999118454" style="color:var(--primary);font-weight:800;">+91 99991 18454</a>
+            </div>
+            <div class="contact-info-row">
+              <strong>Email:</strong>
+              <a href="mailto:Sales@yorkertoolscentre.com" style="color:var(--dark);font-weight:700;">Sales@yorkertoolscentre.com</a>
+            </div>
+            <div class="contact-info-row">
+              <strong>Business Hours:</strong>
+              <span>Monday – Saturday: 10:00 AM – 7:30 PM | Sunday: Closed</span>
+            </div>
+          </div>
+          <div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap;">
+            <a href="tel:9999118454" class="btn btn-primary">📞 Call Showroom</a>
+            <a href="?page=dealers" onclick="return navigateTo('dealers', event)" class="btn btn-secondary" style="color:var(--dark);border-color:var(--border);">View All Dealers →</a>
+          </div>
+        </div>
+
+        <div class="page-panel">
+          <h3 style="font-family:var(--font-display);font-size:20px;font-weight:900;color:var(--dark);margin-bottom:6px;">Send a Wholesale or Product Enquiry</h3>
+          <p style="font-size:13.5px;color:var(--text-muted);margin-bottom:16px;">Our Delhi sales desk responds quickly on WhatsApp and email.</p>
+          <form id="contactPageForm" class="career-form" onsubmit="submitContactEnquiry(event)">
+            <div class="career-form-grid">
+              <div class="career-field">
+                <label for="contactName">Your Name / Firm *</label>
+                <input type="text" id="contactName" required placeholder="e.g. Rajesh Traders" autocomplete="name">
+              </div>
+              <div class="career-field">
+                <label for="contactPhone">Phone / WhatsApp *</label>
+                <input type="tel" id="contactPhone" required placeholder="+91 98XXX XXXXX" autocomplete="tel">
+              </div>
+            </div>
+            <div class="career-field" style="margin-top:12px;">
+              <label for="contactCity">City / State</label>
+              <input type="text" id="contactCity" placeholder="e.g. Jaipur, Rajasthan">
+            </div>
+            <div class="career-field" style="margin-top:12px;">
+              <label for="contactMessage">Requirement Details *</label>
+              <textarea id="contactMessage" rows="3" required placeholder="Mention product codes, quantities, or dealership requirement..."></textarea>
+            </div>
+            <div class="career-actions">
+              <button type="submit" class="btn btn-primary" style="flex:1;background:#16a34a;justify-content:center;">Send via WhatsApp Sales</button>
+              <a href="mailto:Sales@yorkertoolscentre.com?subject=Product%20Enquiry%20-%20Yorker%20Tools%20Centre" class="btn btn-secondary" style="color:var(--dark);border-color:var(--border);justify-content:center;">Email Sales</a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dedicated Careers Page -->
+  <section id="careersPage" class="dedicated-page-section" hidden>
+    <div class="container">
+      <div class="page-panel">
+        <div class="career-header" style="padding-right:0;">
+          <span class="career-badge">We Are Hiring</span>
+          <h2 class="career-title">Open Positions at Yorker Tools Centre</h2>
+          <p class="career-subtitle">Build your career with one of India's trusted industrial Power Tools &amp; Hand Tools brands based in Chawri Bazar, New Delhi.</p>
+        </div>
+
+        <div class="career-roles-grid" aria-label="Open positions">
+          <button type="button" class="career-role-card active" onclick="selectCareerRole(this, 'Field Sales & Territory Manager', 'careerPageRole')">
+            <strong>Field Sales &amp; Territory Manager</strong>
+            <span>B2B Dealer Network • North &amp; Pan-India</span>
+          </button>
+          <button type="button" class="career-role-card" onclick="selectCareerRole(this, 'Dealer Coordination Executive', 'careerPageRole')">
+            <strong>Dealer Coordination Executive</strong>
+            <span>Chawri Bazar Office • Full Time</span>
+          </button>
+          <button type="button" class="career-role-card" onclick="selectCareerRole(this, 'Warehouse & Dispatch Supervisor', 'careerPageRole')">
+            <strong>Warehouse &amp; Dispatch Supervisor</strong>
+            <span>Delhi Fulfillment Hub • Full Time</span>
+          </button>
+          <button type="button" class="career-role-card" onclick="selectCareerRole(this, 'E-Commerce & Catalog Executive', 'careerPageRole')">
+            <strong>E-Commerce &amp; Catalog Executive</strong>
+            <span>Digital Sales &amp; Operations • Delhi</span>
+          </button>
+        </div>
+
+        <form id="careerPageForm" class="career-form" onsubmit="submitCareerApplication(event, 'page')">
+          <div class="career-form-grid">
+            <div class="career-field">
+              <label for="careerPageName">Full Name *</label>
+              <input type="text" id="careerPageName" name="name" required placeholder="Enter your full name" autocomplete="name">
+            </div>
+            <div class="career-field">
+              <label for="careerPagePhone">Phone / WhatsApp *</label>
+              <input type="tel" id="careerPagePhone" name="phone" required placeholder="+91 98XXX XXXXX" autocomplete="tel">
+            </div>
+            <div class="career-field">
+              <label for="careerPageEmail">Email Address *</label>
+              <input type="email" id="careerPageEmail" name="email" required placeholder="you@example.com" autocomplete="email">
+            </div>
+            <div class="career-field">
+              <label for="careerPageRole">Position Applied For *</label>
+              <select id="careerPageRole" name="role" required>
+                <option value="Field Sales & Territory Manager">Field Sales &amp; Territory Manager</option>
+                <option value="Dealer Coordination Executive">Dealer Coordination Executive</option>
+                <option value="Warehouse & Dispatch Supervisor">Warehouse &amp; Dispatch Supervisor</option>
+                <option value="E-Commerce & Catalog Executive">E-Commerce &amp; Catalog Executive</option>
+                <option value="Other / General Application">Other / General Application</option>
+              </select>
+            </div>
+          </div>
+          <div class="career-field" style="margin-top:12px;">
+            <label for="careerPageMessage">Experience / City &amp; Resume Summary</label>
+            <textarea id="careerPageMessage" name="message" rows="3" placeholder="Share your years of experience in hardware/power tools, current city, or portfolio link..."></textarea>
+          </div>
+          <div class="career-actions">
+            <button type="submit" class="btn btn-primary" style="flex:1;justify-content:center;">Send via WhatsApp HR</button>
+            <a href="mailto:Sales@yorkertoolscentre.com?subject=Career%20Application%20-%20Yorker%20Tools%20Centre" class="btn btn-secondary" style="color:var(--dark);border-color:var(--border);justify-content:center;">Email Resume</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
   <!-- CTA B2B / Dealer Banner Strip -->
-  <section class="cta-banner-strip">
+  <section class="cta-banner-strip" id="homeCtaBanner">
     <div class="container">
       <div class="cta-content">
         <div class="cta-text">
@@ -525,7 +701,7 @@
           <p>Join India's most trusted hardware distribution network. Direct factory prices, high margins, and prompt supply from Delhi.</p>
         </div>
         <div class="cta-actions">
-          <button class="btn btn-primary" onclick="openDealerModal()">Chawri Bazar Store</button>
+          <a href="?page=dealers" class="btn btn-primary" onclick="return navigateTo('dealers', event)">Chawri Bazar Store</a>
           <a href="tel:9999118454" class="btn btn-secondary">Call Sales: +91 99991 18454</a>
         </div>
       </div>
@@ -564,12 +740,13 @@
         <div class="footer-col">
           <h4>Yorker Categories</h4>
           <ul class="footer-links">
-            <li><a href="#products" onclick="filterBy('power-tools')">Power Tools (Googly & Gold)</a></li>
-            <li><a href="#products" onclick="filterBy('cordless')">21V Cordless Series</a></li>
-            <li><a href="#products" onclick="filterBy('abrasives')">Abrasives & Cut Off Wheels</a></li>
-            <li><a href="#products" onclick="filterBy('measuring')">Measuring Tapes & Levels</a></li>
-            <li><a href="#products" onclick="filterBy('handtools')">Hand Tools & Garden Tools</a></li>
-            <li><a href="javascript:void(0)" onclick="openDealerModal()">Chawri Bazar Delhi Store</a></li>
+            <li><a href="?page=power-tools" onclick="return navigateTo('power-tools', event)">Power Tools (Googly &amp; Gold)</a></li>
+            <li><a href="?page=cordless" onclick="return navigateTo('cordless', event)">21V Cordless Series</a></li>
+            <li><a href="?page=measuring" onclick="return navigateTo('measuring', event)">Measuring Tapes &amp; Meters</a></li>
+            <li><a href="?page=spirit-level" onclick="return navigateTo('spirit-level', event)">Spirit Levels (Pro &amp; PVC)</a></li>
+            <li><a href="?page=handtools" onclick="return navigateTo('handtools', event)">Hand Tools</a></li>
+            <li><a href="?page=gardening" onclick="return navigateTo('gardening', event)">Gardening Tools</a></li>
+            <li><a href="?page=accessories" onclick="return navigateTo('accessories', event)">Power Tools Accessories</a></li>
           </ul>
         </div>
 
@@ -577,12 +754,13 @@
         <div class="footer-col">
           <h4>Customer Care</h4>
           <ul class="footer-links">
-            <li><a href="javascript:void(0)" onclick="alert('100% Genuine Yorker Tools Direct Factory Supply.')">Quality Assurance</a></li>
-            <li><a href="javascript:void(0)" onclick="alert('Free Pan-India dispatch on orders over ₹999 from Delhi warehouse.')">Shipping & Dispatch</a></li>
-            <li><a href="javascript:void(0)" onclick="alert('Genuine replacement and repair support for Yorker tools.')">Warranty & Replacement</a></li>
-            <li><a href="javascript:void(0)" onclick="openDealerModal()">Wholesale & Dealer Enquiry</a></li>
-            <li><a href="javascript:void(0)" onclick="alert('Safe & Secure Checkout via UPI, Cards, NetBanking.')">Payment Security</a></li>
-            <li><a href="javascript:void(0)" onclick="alert('Privacy strictly protected. We never share customer data.')">Privacy Policy</a></li>
+            <li><a href="?page=about" onclick="return navigateTo('about', event)">About Yorker Tools</a></li>
+            <li><a href="javascript:void(0)" onclick="openInfoModal('Quality Assurance', 'Every Yorker power tool, hand tool, abrasive disc, and measuring instrument undergoes strict quality checks and factory-direct supply verification before dispatch from Delhi.')">Quality Assurance</a></li>
+            <li><a href="javascript:void(0)" onclick="openInfoModal('Shipping &amp; Pan-India Dispatch', 'Free Pan-India delivery on retail orders above ₹999 from our central warehouse in Chawri Bazar, New Delhi. Same/next business day dispatch across all major industrial corridors.')">Shipping &amp; Dispatch</a></li>
+            <li><a href="javascript:void(0)" onclick="openInfoModal('Warranty &amp; Spare Replacement', 'Full spare parts support available including genuine armatures, carbon brushes, switches, gearboxes, and repair guidance through Yorker Tools Centre Delhi (+91 99991 18454).')">Warranty &amp; Replacement</a></li>
+            <li><a href="?page=dealers" onclick="return navigateTo('dealers', event)">Wholesale &amp; Dealer Enquiry</a></li>
+            <li><a href="?page=careers" onclick="return navigateTo('careers', event)">Careers at Yorker</a></li>
+            <li><a href="?page=contact" onclick="return navigateTo('contact', event)">Contact Showroom</a></li>
           </ul>
         </div>
 
@@ -591,7 +769,7 @@
           <h4>Stay Connected</h4>
           <p style="font-size:13px;margin-bottom:12px;">Subscribe for new Yorker launches, wholesale price drops, and dealer catalogs.</p>
           <form class="newsletter-form" onsubmit="event.preventDefault(); showToast('Thank you for connecting with Yorker Tools Centre!'); this.reset();">
-            <input type="email" id="newsletterEmail" name="email" placeholder="Enter email address" required>
+            <input type="email" id="newsletterEmail" name="email" autocomplete="email" placeholder="Enter email address" required>
             <button type="submit">Subscribe</button>
           </form>
 
@@ -619,15 +797,15 @@
 
   <!-- Mobile Bottom Sticky Navigation Bar -->
   <nav class="mobile-bottom-nav">
-    <a href="#" class="bottom-nav-item active" onclick="setActiveBottomNav(this)">
+    <a href="?page=home" class="bottom-nav-item active" data-bottom-nav="home" onclick="setActiveBottomNav(this); return navigateTo('home', event)">
       <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
       <span>Home</span>
     </a>
-    <a href="#products" class="bottom-nav-item" onclick="setActiveBottomNav(this); filterBy('all')">
+    <a href="?page=all" class="bottom-nav-item" data-bottom-nav="all" onclick="setActiveBottomNav(this); return navigateTo('all', event)">
       <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
       <span>Catalog</span>
     </a>
-    <a href="#products" class="bottom-nav-item" onclick="setActiveBottomNav(this); document.getElementById('products').scrollIntoView({behavior:'smooth'})">
+    <a href="?page=wishlist" class="bottom-nav-item" data-bottom-nav="wishlist" onclick="setActiveBottomNav(this); openWishlistView(); return false;">
       <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
       <span>Wishlist</span>
       <span class="bottom-nav-badge" id="mobileWishlistBadge">0</span>
@@ -681,7 +859,7 @@
       <button class="modal-close" onclick="closeQuickView()">✕</button>
       <div class="qv-grid">
         <div class="qv-img-box">
-          <img id="qvImg" src="" alt="Product preview">
+          <img id="qvImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Product preview">
         </div>
         <div>
           <span class="qv-brand" id="qvBrand"></span>
@@ -733,22 +911,89 @@
     </div>
   </div>
 
+  <!-- Careers Modal (Native Dialog) -->
+  <dialog id="careerModal" class="yorker-dialog" aria-labelledby="careerModalTitle" closedby="any">
+    <div class="yorker-dialog-inner">
+      <button type="button" class="modal-close" onclick="closeCareerModal()" aria-label="Close careers modal">✕</button>
+      <div class="career-header">
+        <span class="career-badge">We Are Hiring</span>
+        <h1 id="careerModalTitle" class="career-title">Careers at Yorker Tools Centre</h1>
+        <p class="career-subtitle">Build your career with one of India's trusted industrial Power Tools &amp; Hand Tools brands based in Chawri Bazar, New Delhi.</p>
+      </div>
+
+      <div class="career-roles-grid" aria-label="Open positions">
+        <button type="button" class="career-role-card active" onclick="selectCareerRole(this, 'Field Sales & Territory Manager')">
+          <strong>Field Sales &amp; Territory Manager</strong>
+          <span>B2B Dealer Network • North &amp; Pan-India</span>
+        </button>
+        <button type="button" class="career-role-card" onclick="selectCareerRole(this, 'Dealer Coordination Executive')">
+          <strong>Dealer Coordination Executive</strong>
+          <span>Chawri Bazar Office • Full Time</span>
+        </button>
+        <button type="button" class="career-role-card" onclick="selectCareerRole(this, 'Warehouse & Dispatch Supervisor')">
+          <strong>Warehouse &amp; Dispatch Supervisor</strong>
+          <span>Delhi Fulfillment Hub • Full Time</span>
+        </button>
+        <button type="button" class="career-role-card" onclick="selectCareerRole(this, 'E-Commerce & Catalog Executive')">
+          <strong>E-Commerce &amp; Catalog Executive</strong>
+          <span>Digital Sales &amp; Operations • Delhi</span>
+        </button>
+      </div>
+
+      <form id="careerForm" class="career-form" onsubmit="submitCareerApplication(event)">
+        <div class="career-form-grid">
+          <div class="career-field">
+            <label for="careerName">Full Name *</label>
+            <input type="text" id="careerName" name="name" required placeholder="Enter your full name" autocomplete="name" autofocus>
+          </div>
+          <div class="career-field">
+            <label for="careerPhone">Phone / WhatsApp *</label>
+            <input type="tel" id="careerPhone" name="phone" required placeholder="+91 98XXX XXXXX" autocomplete="tel">
+          </div>
+          <div class="career-field">
+            <label for="careerEmail">Email Address *</label>
+            <input type="email" id="careerEmail" name="email" required placeholder="you@example.com" autocomplete="email">
+          </div>
+          <div class="career-field">
+            <label for="careerRole">Position Applied For *</label>
+            <select id="careerRole" name="role" required>
+              <option value="Field Sales & Territory Manager">Field Sales &amp; Territory Manager</option>
+              <option value="Dealer Coordination Executive">Dealer Coordination Executive</option>
+              <option value="Warehouse & Dispatch Supervisor">Warehouse &amp; Dispatch Supervisor</option>
+              <option value="E-Commerce & Catalog Executive">E-Commerce &amp; Catalog Executive</option>
+              <option value="Other / General Application">Other / General Application</option>
+            </select>
+          </div>
+        </div>
+        <div class="career-field" style="margin-top:12px;">
+          <label for="careerMessage">Experience / City &amp; Resume Summary</label>
+          <textarea id="careerMessage" name="message" rows="3" placeholder="Share your years of experience in hardware/power tools, current city, or portfolio link..."></textarea>
+        </div>
+        <div class="career-actions">
+          <button type="submit" class="btn btn-primary" style="flex:1;justify-content:center;">Send via WhatsApp HR</button>
+          <a href="mailto:Sales@yorkertoolscentre.com?subject=Career%20Application%20-%20Yorker%20Tools%20Centre" class="btn btn-secondary" style="color:var(--dark);border-color:var(--border);justify-content:center;">Email Resume</a>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Info / Policy / Checkout Modal (Native Dialog) -->
+  <dialog id="infoModal" class="yorker-dialog info-dialog" aria-labelledby="infoModalTitle" closedby="any">
+    <div class="yorker-dialog-inner">
+      <button type="button" class="modal-close" onclick="closeInfoModal()" aria-label="Close dialog">✕</button>
+      <div class="career-header" style="margin-bottom:12px;">
+        <span class="career-badge" id="infoModalBadge">Yorker Information</span>
+        <h1 id="infoModalTitle" class="career-title">Information</h1>
+      </div>
+      <div id="infoModalBody" class="info-modal-body"></div>
+    </div>
+  </dialog>
+
   <!-- Toast Container -->
   <div class="toast-container" id="toastContainer"></div>
 
   <!-- Scripts -->
   <script src="assets/js/products.js"></script>
   <script src="assets/js/app.js"></script>
-  <script>
-    function filterBy(cat) {
-      document.querySelectorAll('.filter-btn').forEach(btn => {
-        if(btn.dataset.category.toLowerCase() === cat.toLowerCase()) btn.classList.add('active');
-        else btn.classList.remove('active');
-      });
-      renderProducts(cat, currentSort, true);
-      const target = document.getElementById('products');
-      if (target) target.scrollIntoView({ behavior: 'smooth' });
-    }
-  </script>
 </body>
 </html>

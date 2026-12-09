@@ -343,9 +343,11 @@ const PRODUCTS = [
     "name": "Yorker Premium Garden Tool Set (4 Pcs)",
     "brand": "Yorker",
     "series": "Garden Tools",
-    "category": "handtools",
+    "category": "gardening",
     "categorySlugs": [
-      "hand-tools"
+      "gardening-tools",
+      "hand-tools",
+      "gardening"
     ],
     "price": 850,
     "mrp": 1200,
@@ -372,9 +374,11 @@ const PRODUCTS = [
     "name": "Yorker Flower Cutter Eco Garden Pruner",
     "brand": "Yorker",
     "series": "Garden Tools",
-    "category": "handtools",
+    "category": "gardening",
     "categorySlugs": [
-      "hand-tools"
+      "gardening-tools",
+      "hand-tools",
+      "gardening"
     ],
     "price": 290,
     "mrp": 420,
@@ -399,8 +403,8 @@ const PRODUCTS = [
     "id": 14,
     "name": "Yorker Aluminium Spirit Level (Pro Series Magnetic) 24\"",
     "brand": "Yorker",
-    "series": "Measuring Tools",
-    "category": "measuring",
+    "series": "Aluminium Spirit Level",
+    "category": "spirit-level",
     "categorySlugs": [
       "measuring-tools",
       "spirit-level",
@@ -752,7 +756,7 @@ const PRODUCTS = [
     ],
     "price": 0,
     "mrp": 0,
-    "image": "assets/images/cat-hand-tools.jpg",
+    "image": "assets/images/products/prod-8061-hand-riveter.png",
     "rating": 4.7,
     "reviews": 165,
     "badge": "Hand Riveter",
@@ -796,7 +800,7 @@ const PRODUCTS = [
   },
   {
     "id": 8060,
-    "name": "Pip Wrench",
+    "name": "Pipe Wrench Heavy Duty (9354)",
     "brand": "Yorker",
     "series": "Hand Tools",
     "category": "handtools",
@@ -806,15 +810,15 @@ const PRODUCTS = [
     ],
     "price": 0,
     "mrp": 0,
-    "image": "assets/images/cat-hand-tools.jpg",
+    "image": "assets/images/products/prod-8060-pipe-wrench.png",
     "rating": 4.6,
     "reviews": 164,
     "badge": "Hand Tools",
     "quickSpecs": [
-      "Code: 9354",
-      "10”",
-      "Pack: 48",
-      "5 Variants"
+      "9354 Series",
+      "10\" to 24\"",
+      "Drop Forged",
+      "5 Sizes"
     ],
     "specs": {
       "Product Code": "9354",
@@ -878,7 +882,7 @@ const PRODUCTS = [
     ],
     "price": 0,
     "mrp": 0,
-    "image": "assets/images/cat-hand-tools.jpg",
+    "image": "assets/images/products/prod-8059-water-pump-plier.png",
     "rating": 4.9,
     "reviews": 163,
     "badge": "Hand Tools",
@@ -924,7 +928,7 @@ const PRODUCTS = [
     ],
     "price": 0,
     "mrp": 0,
-    "image": "assets/images/cat-hand-tools.jpg",
+    "image": "assets/images/products/prod-8058-hacksaw-frame.png",
     "rating": 4.8,
     "reviews": 162,
     "badge": "Hacksaw Frame",
@@ -970,7 +974,7 @@ const PRODUCTS = [
     ],
     "price": 0,
     "mrp": 0,
-    "image": "assets/images/cat-hand-tools.jpg",
+    "image": "assets/images/products/prod-8057-bolt-cutter.png",
     "rating": 4.7,
     "reviews": 161,
     "badge": "Bolt Cutter",
@@ -1024,7 +1028,7 @@ const PRODUCTS = [
     ],
     "price": 0,
     "mrp": 0,
-    "image": "assets/images/cat-hand-tools.jpg",
+    "image": "assets/images/products/prod-8055-sunmica-cutter.png",
     "rating": 4.9,
     "reviews": 159,
     "badge": "Hand Tools",
@@ -3631,10 +3635,11 @@ const PRODUCTS = [
     "id": 7765,
     "name": "Safety Work Gloves Pu Coated",
     "brand": "Yorker",
-    "series": "Agriculture Machines",
-    "category": "agriculture",
+    "series": "Gardening Tools",
+    "category": "gardening",
     "categorySlugs": [
-      "agriculture-machines"
+      "gardening-tools",
+      "gardening"
     ],
     "price": 0,
     "mrp": 0,
@@ -3689,17 +3694,18 @@ const PRODUCTS = [
         ]
       ]
     },
-    "description": "Genuine Safety Work Gloves Pu Coated from Yorker Tools Centre (Agriculture Machines). Engineered for industrial workshops, contractors, and hardware dealers across India.",
+    "description": "Genuine Safety Work Gloves Pu Coated from Yorker Tools Centre (Gardening Tools). Engineered for industrial workshops, contractors, and hardware dealers across India.",
     "permalink": "https://yorkertoolscentre.com/product/safety-work-gloves-pu-coated/"
   },
   {
     "id": 7764,
     "name": "Cocktail Saw Noki Ari",
     "brand": "Yorker",
-    "series": "Agriculture Machines",
-    "category": "agriculture",
+    "series": "Gardening Tools",
+    "category": "gardening",
     "categorySlugs": [
-      "agriculture-machines"
+      "gardening-tools",
+      "gardening"
     ],
     "price": 0,
     "mrp": 0,
@@ -3737,17 +3743,18 @@ const PRODUCTS = [
         ]
       ]
     },
-    "description": "Genuine Cocktail Saw Noki Ari from Yorker Tools Centre (Agriculture Machines). Engineered for industrial workshops, contractors, and hardware dealers across India.",
+    "description": "Genuine Cocktail Saw Noki Ari from Yorker Tools Centre (Gardening Tools). Engineered for industrial workshops, contractors, and hardware dealers across India.",
     "permalink": "https://yorkertoolscentre.com/product/cocktail-saw-noki-ari/"
   },
   {
     "id": 7763,
     "name": "Yorker Pro Pruning Saw",
     "brand": "Yorker",
-    "series": "Agriculture Machines",
-    "category": "agriculture",
+    "series": "Gardening Tools",
+    "category": "gardening",
     "categorySlugs": [
-      "agriculture-machines"
+      "gardening-tools",
+      "gardening"
     ],
     "price": 0,
     "mrp": 0,
@@ -3794,17 +3801,18 @@ const PRODUCTS = [
         ]
       ]
     },
-    "description": "Genuine Yorker Pro Pruning Saw from Yorker Tools Centre (Agriculture Machines). Engineered for industrial workshops, contractors, and hardware dealers across India.",
+    "description": "Genuine Yorker Pro Pruning Saw from Yorker Tools Centre (Gardening Tools). Engineered for industrial workshops, contractors, and hardware dealers across India.",
     "permalink": "https://yorkertoolscentre.com/product/yorker-pro-pruning-saw/"
   },
   {
     "id": 7759,
     "name": "Garden Tool Set",
     "brand": "Yorker",
-    "series": "Agriculture Machines",
-    "category": "agriculture",
+    "series": "Gardening Tools",
+    "category": "gardening",
     "categorySlugs": [
-      "agriculture-machines"
+      "gardening-tools",
+      "gardening"
     ],
     "price": 0,
     "mrp": 0,
@@ -3838,17 +3846,18 @@ const PRODUCTS = [
         ]
       ]
     },
-    "description": "Genuine Garden Tool Set from Yorker Tools Centre (Agriculture Machines). Engineered for industrial workshops, contractors, and hardware dealers across India.",
+    "description": "Genuine Garden Tool Set from Yorker Tools Centre (Gardening Tools). Engineered for industrial workshops, contractors, and hardware dealers across India.",
     "permalink": "https://yorkertoolscentre.com/product/garden-tool-set/"
   },
   {
     "id": 7758,
     "name": "Professional GARDEN SAW",
     "brand": "Yorker",
-    "series": "Agriculture Machines",
-    "category": "agriculture",
+    "series": "Gardening Tools",
+    "category": "gardening",
     "categorySlugs": [
-      "agriculture-machines"
+      "gardening-tools",
+      "gardening"
     ],
     "price": 0,
     "mrp": 0,
@@ -3882,7 +3891,7 @@ const PRODUCTS = [
         ]
       ]
     },
-    "description": "Genuine Professional GARDEN SAW from Yorker Tools Centre (Agriculture Machines). Engineered for industrial workshops, contractors, and hardware dealers across India.",
+    "description": "Genuine Professional GARDEN SAW from Yorker Tools Centre (Gardening Tools). Engineered for industrial workshops, contractors, and hardware dealers across India.",
     "permalink": "https://yorkertoolscentre.com/product/professional-garden-saw/"
   },
   {
@@ -9010,10 +9019,11 @@ const PRODUCTS = [
     "id": 7098,
     "name": "GRASS CUTTER BLADE",
     "brand": "Yorker",
-    "series": "Agriculture Machines",
-    "category": "agriculture",
+    "series": "Gardening Tools",
+    "category": "gardening",
     "categorySlugs": [
-      "agriculture-machines"
+      "gardening-tools",
+      "gardening"
     ],
     "price": 0,
     "mrp": 0,
@@ -9059,17 +9069,18 @@ const PRODUCTS = [
         ]
       ]
     },
-    "description": "Genuine GRASS CUTTER BLADE from Yorker Tools Centre (Agriculture Machines). Engineered for industrial workshops, contractors, and hardware dealers across India.",
+    "description": "Genuine GRASS CUTTER BLADE from Yorker Tools Centre (Gardening Tools). Engineered for industrial workshops, contractors, and hardware dealers across India.",
     "permalink": "https://yorkertoolscentre.com/product/grass-cutter-blade/"
   },
   {
     "id": 7097,
     "name": "PRUNING SAW 350MM",
     "brand": "Yorker",
-    "series": "Agriculture Machines",
-    "category": "agriculture",
+    "series": "Gardening Tools",
+    "category": "gardening",
     "categorySlugs": [
-      "agriculture-machines"
+      "gardening-tools",
+      "gardening"
     ],
     "price": 0,
     "mrp": 0,
@@ -9119,17 +9130,18 @@ const PRODUCTS = [
         ]
       ]
     },
-    "description": "Genuine PRUNING SAW 350MM from Yorker Tools Centre (Agriculture Machines). Engineered for industrial workshops, contractors, and hardware dealers across India.",
+    "description": "Genuine PRUNING SAW 350MM from Yorker Tools Centre (Gardening Tools). Engineered for industrial workshops, contractors, and hardware dealers across India.",
     "permalink": "https://yorkertoolscentre.com/product/pruning-saw-350mm/"
   },
   {
     "id": 7096,
     "name": "YORKER PRUNING SAW 12″ (300mm)",
     "brand": "Yorker",
-    "series": "Agriculture Machines",
-    "category": "agriculture",
+    "series": "Gardening Tools",
+    "category": "gardening",
     "categorySlugs": [
-      "agriculture-machines"
+      "gardening-tools",
+      "gardening"
     ],
     "price": 0,
     "mrp": 0,
@@ -9179,17 +9191,18 @@ const PRODUCTS = [
         ]
       ]
     },
-    "description": "Genuine YORKER PRUNING SAW 12″ (300mm) from Yorker Tools Centre (Agriculture Machines). Engineered for industrial workshops, contractors, and hardware dealers across India.",
+    "description": "Genuine YORKER PRUNING SAW 12″ (300mm) from Yorker Tools Centre (Gardening Tools). Engineered for industrial workshops, contractors, and hardware dealers across India.",
     "permalink": "https://yorkertoolscentre.com/product/yorker-pruning-saw-12-300mm/"
   },
   {
     "id": 7095,
     "name": "PRUNING SAW 270MM",
     "brand": "Yorker",
-    "series": "Agriculture Machines",
-    "category": "agriculture",
+    "series": "Gardening Tools",
+    "category": "gardening",
     "categorySlugs": [
-      "agriculture-machines"
+      "gardening-tools",
+      "gardening"
     ],
     "price": 0,
     "mrp": 0,
@@ -9231,17 +9244,18 @@ const PRODUCTS = [
         ]
       ]
     },
-    "description": "Genuine PRUNING SAW 270MM from Yorker Tools Centre (Agriculture Machines). Engineered for industrial workshops, contractors, and hardware dealers across India.",
+    "description": "Genuine PRUNING SAW 270MM from Yorker Tools Centre (Gardening Tools). Engineered for industrial workshops, contractors, and hardware dealers across India.",
     "permalink": "https://yorkertoolscentre.com/product/pruning-saw-270mm/"
   },
   {
     "id": 7094,
     "name": "GARDEN TOOLS LEVER SPRAY ECO",
     "brand": "Yorker",
-    "series": "Agriculture Machines",
-    "category": "agriculture",
+    "series": "Gardening Tools",
+    "category": "gardening",
     "categorySlugs": [
-      "agriculture-machines"
+      "gardening-tools",
+      "gardening"
     ],
     "price": 0,
     "mrp": 0,
@@ -9283,17 +9297,18 @@ const PRODUCTS = [
         ]
       ]
     },
-    "description": "Genuine GARDEN TOOLS LEVER SPRAY ECO from Yorker Tools Centre (Agriculture Machines). Engineered for industrial workshops, contractors, and hardware dealers across India.",
+    "description": "Genuine GARDEN TOOLS LEVER SPRAY ECO from Yorker Tools Centre (Gardening Tools). Engineered for industrial workshops, contractors, and hardware dealers across India.",
     "permalink": "https://yorkertoolscentre.com/product/garden-tools-lever-spray-eco/"
   },
   {
     "id": 7093,
     "name": "GARDEN TOOLS LEVER SPRAY HEAVY",
     "brand": "Yorker",
-    "series": "Agriculture Machines",
-    "category": "agriculture",
+    "series": "Gardening Tools",
+    "category": "gardening",
     "categorySlugs": [
-      "agriculture-machines"
+      "gardening-tools",
+      "gardening"
     ],
     "price": 0,
     "mrp": 0,
@@ -9335,17 +9350,18 @@ const PRODUCTS = [
         ]
       ]
     },
-    "description": "Genuine GARDEN TOOLS LEVER SPRAY HEAVY from Yorker Tools Centre (Agriculture Machines). Engineered for industrial workshops, contractors, and hardware dealers across India.",
+    "description": "Genuine GARDEN TOOLS LEVER SPRAY HEAVY from Yorker Tools Centre (Gardening Tools). Engineered for industrial workshops, contractors, and hardware dealers across India.",
     "permalink": "https://yorkertoolscentre.com/product/garden-tools-lever-spray-heavy/"
   },
   {
     "id": 7092,
     "name": "GARDEN TOOLS Red/Blak Handle",
     "brand": "Yorker",
-    "series": "Agriculture Machines",
-    "category": "agriculture",
+    "series": "Gardening Tools",
+    "category": "gardening",
     "categorySlugs": [
-      "agriculture-machines"
+      "gardening-tools",
+      "gardening"
     ],
     "price": 0,
     "mrp": 0,
@@ -9395,17 +9411,18 @@ const PRODUCTS = [
         ]
       ]
     },
-    "description": "Genuine GARDEN TOOLS Red/Blak Handle from Yorker Tools Centre (Agriculture Machines). Engineered for industrial workshops, contractors, and hardware dealers across India.",
+    "description": "Genuine GARDEN TOOLS Red/Blak Handle from Yorker Tools Centre (Gardening Tools). Engineered for industrial workshops, contractors, and hardware dealers across India.",
     "permalink": "https://yorkertoolscentre.com/product/garden-tools-red-blak-handle/"
   },
   {
     "id": 7091,
     "name": "GARDEN TOOLS GOLDEN COLOUR",
     "brand": "Yorker",
-    "series": "Agriculture Machines",
-    "category": "agriculture",
+    "series": "Gardening Tools",
+    "category": "gardening",
     "categorySlugs": [
-      "agriculture-machines"
+      "gardening-tools",
+      "gardening"
     ],
     "price": 0,
     "mrp": 0,
@@ -9447,17 +9464,18 @@ const PRODUCTS = [
         ]
       ]
     },
-    "description": "Genuine GARDEN TOOLS GOLDEN COLOUR from Yorker Tools Centre (Agriculture Machines). Engineered for industrial workshops, contractors, and hardware dealers across India.",
+    "description": "Genuine GARDEN TOOLS GOLDEN COLOUR from Yorker Tools Centre (Gardening Tools). Engineered for industrial workshops, contractors, and hardware dealers across India.",
     "permalink": "https://yorkertoolscentre.com/product/garden-tools-golden-colour/"
   },
   {
     "id": 7090,
     "name": "GARDEN TOOLS FLOWER CUTTER ECO",
     "brand": "Yorker",
-    "series": "Agriculture Machines",
-    "category": "agriculture",
+    "series": "Gardening Tools",
+    "category": "gardening",
     "categorySlugs": [
-      "agriculture-machines"
+      "gardening-tools",
+      "gardening"
     ],
     "price": 0,
     "mrp": 0,
@@ -9499,17 +9517,18 @@ const PRODUCTS = [
         ]
       ]
     },
-    "description": "Genuine GARDEN TOOLS FLOWER CUTTER ECO from Yorker Tools Centre (Agriculture Machines). Engineered for industrial workshops, contractors, and hardware dealers across India.",
+    "description": "Genuine GARDEN TOOLS FLOWER CUTTER ECO from Yorker Tools Centre (Gardening Tools). Engineered for industrial workshops, contractors, and hardware dealers across India.",
     "permalink": "https://yorkertoolscentre.com/product/garden-tools-flower-cutter-eco/"
   },
   {
     "id": 7088,
     "name": "GARDEN TOOLS SCISSOR TYPE",
     "brand": "Yorker",
-    "series": "Agriculture Machines",
-    "category": "agriculture",
+    "series": "Gardening Tools",
+    "category": "gardening",
     "categorySlugs": [
-      "agriculture-machines"
+      "gardening-tools",
+      "gardening"
     ],
     "price": 0,
     "mrp": 0,
@@ -9554,7 +9573,7 @@ const PRODUCTS = [
         ]
       ]
     },
-    "description": "Genuine GARDEN TOOLS SCISSOR TYPE from Yorker Tools Centre (Agriculture Machines). Engineered for industrial workshops, contractors, and hardware dealers across India.",
+    "description": "Genuine GARDEN TOOLS SCISSOR TYPE from Yorker Tools Centre (Gardening Tools). Engineered for industrial workshops, contractors, and hardware dealers across India.",
     "permalink": "https://yorkertoolscentre.com/product/garden-tools-scissor-type/"
   },
   {
@@ -17059,10 +17078,11 @@ const PRODUCTS = [
     "name": "PVC Spirit Level (Yorker Series) PVC Non/Magnetic Levels",
     "brand": "Yorker",
     "series": "PVC Spirit Level",
-    "category": "measuring",
+    "category": "spirit-level",
     "categorySlugs": [
       "pvc-spirit-level",
-      "spirit-level"
+      "spirit-level",
+      "measuring-tools"
     ],
     "price": 0,
     "mrp": 0,
@@ -17145,10 +17165,11 @@ const PRODUCTS = [
     "name": "PVC Spirit Level (Yorker Series) PVC Magnetic Levels",
     "brand": "Yorker",
     "series": "PVC Spirit Level",
-    "category": "measuring",
+    "category": "spirit-level",
     "categorySlugs": [
       "pvc-spirit-level",
-      "spirit-level"
+      "spirit-level",
+      "measuring-tools"
     ],
     "price": 0,
     "mrp": 0,
@@ -17731,7 +17752,7 @@ const PRODUCTS = [
     "name": "Aluminium Spirit Level (Pro Series) Non/Magnetic Levels",
     "brand": "Yorker",
     "series": "Aluminium Spirit Level",
-    "category": "measuring",
+    "category": "spirit-level",
     "categorySlugs": [
       "aluminium-spirit-level",
       "measuring-tools",
@@ -17974,7 +17995,7 @@ const PRODUCTS = [
     "name": "Aluminium Spirit Level (Pro Series) Magnetic Levels",
     "brand": "Yorker",
     "series": "Aluminium Spirit Level",
-    "category": "measuring",
+    "category": "spirit-level",
     "categorySlugs": [
       "aluminium-spirit-level",
       "measuring-tools",
@@ -18181,60 +18202,66 @@ const PRODUCTS = [
     "id": 6706,
     "name": "Laser Distance Meter LDM-120 (40Pcs)",
     "brand": "Yorker",
-    "series": "Laser Disatnce Meter",
+    "series": "Laser Distance Meter",
     "category": "measuring",
     "categorySlugs": [
-      "laser-disatnce-meter",
+      "laser-distance-meter",
       "measuring-tools"
     ],
     "price": 0,
     "mrp": 0,
-    "image": "assets/images/products/prod-6706.jpg",
+    "image": "assets/images/products/prod-ldm.png",
     "rating": 4.8,
     "reviews": 70,
     "badge": "Yorker OEM",
     "quickSpecs": [
-      "Laser Disatnce Meter",
-      "Yorker Genuine",
-      "Factory Direct"
+      "120m Range (LDM-120M)",
+      "Laser Distance Meter",
+      "Pack: 40 Pcs.",
+      "Yorker Genuine"
     ],
     "specs": {
-      "Category": "Laser Disatnce Meter, Measuring Tapes",
-      "Brand": "Yorker Tools Centre",
-      "Supply": "Pan-India Wholesale & Retail"
+      "Model No.": "LDM-120",
+      "Measuring Range": "Up to 120 Meters (LDM-120M)",
+      "Category": "Laser Distance Meter, Measuring Tools",
+      "Packing": "40 Pcs.",
+      "Brand": "Yorker Tools Centre"
     },
     "specTable": null,
-    "description": "Size LDM-50M",
+    "description": "Long-range digital Laser Distance Meter LDM-120M with 120m measuring range, backlit multi-line LCD screen, built-in spirit bubble vial, and precision Pythagoras/area modes.",
     "permalink": "https://yorkertoolscentre.com/product/laser-distance-meter-ldm-120m/"
   },
   {
     "id": 6705,
     "name": "Laser Distance Meter LDM-50 (40Pcs)",
     "brand": "Yorker",
-    "series": "Laser Disatnce Meter",
+    "series": "Laser Distance Meter",
     "category": "measuring",
     "categorySlugs": [
-      "laser-disatnce-meter",
+      "laser-distance-meter",
       "measuring-tools"
     ],
     "price": 0,
     "mrp": 0,
-    "image": "assets/images/products/prod-6705.jpg",
+    "image": "assets/images/products/prod-ldm.png",
     "rating": 4.7,
     "reviews": 69,
     "badge": "Yorker OEM",
     "quickSpecs": [
-      "Laser Disatnce Meter",
-      "Yorker Genuine",
-      "Factory Direct"
+      "50m Range (LDM-50M)",
+      "Laser Distance Meter",
+      "Pack: 40 Pcs.",
+      "Yorker Genuine"
     ],
     "specs": {
-      "Category": "Laser Disatnce Meter, Measuring Tapes",
-      "Brand": "Yorker Tools Centre",
-      "Supply": "Pan-India Wholesale & Retail"
+      "Model No.": "LDM-50",
+      "Measuring Range": "Up to 50 Meters (LDM-50M)",
+      "Category": "Laser Distance Meter, Measuring Tools",
+      "Packing": "40 Pcs.",
+      "Stock Status": "Available"
     },
     "specTable": null,
-    "description": "Size LDM-120M",
+    "description": "Compact digital Laser Distance Meter LDM-50M with 50m measuring range, backlit multi-line LCD screen, built-in spirit bubble vial, and ft/m/in unit switching.",
     "permalink": "https://yorkertoolscentre.com/product/laser-distance-meter-ldm-50m/"
   },
   {
@@ -19196,5 +19223,316 @@ const PRODUCTS = [
     "specTable": null,
     "description": "Screwdrivers are a type of hand tool used for the insertion and removal of screws . They are available in a multitude of variations to correspond to the correct screw drive. The drive or head of a screw has a shaped cavity and protrusion that fits the screwdriver tip.",
     "permalink": "https://yorkertoolscentre.com/product/screw-driver-green-2-in-1-2/"
+  },
+  {
+    "id": 9365,
+    "name": "Yorker Imported Compass Level 8\" Magnetic (9365)",
+    "brand": "Yorker",
+    "series": "Imported Magnetic Levels",
+    "category": "spirit-level",
+    "categorySlugs": [
+      "spirit-level",
+      "imported-level",
+      "measuring-tools"
+    ],
+    "price": 0,
+    "mrp": 0,
+    "image": "assets/images/products/prod-9365-compass-level.png",
+    "rating": 4.8,
+    "reviews": 42,
+    "badge": "Magnetic Level",
+    "quickSpecs": [
+      "Model: 9365",
+      "Size: 8 Inch",
+      "With Compass",
+      "Pack: 200 Pcs."
+    ],
+    "specs": {
+      "Model No.": "9365",
+      "Type": "Compass Magnetic Level",
+      "Size": "8\"",
+      "Packing": "200 Pcs.",
+      "Stock Status": "Available"
+    },
+    "description": "Compact 8-inch Yorker Imported Magnetic Compass Level (Model 9365) with high-visibility vials and strong magnetic edge for plumbing, electrical, and masonry alignment."
+  },
+  {
+    "id": 9366,
+    "name": "Yorker Imported Magnetic Level Silver & Multi-Colour (9366)",
+    "brand": "Yorker",
+    "series": "Imported Magnetic Levels",
+    "category": "spirit-level",
+    "categorySlugs": [
+      "spirit-level",
+      "imported-level",
+      "measuring-tools"
+    ],
+    "price": 0,
+    "mrp": 0,
+    "image": "assets/images/products/prod-9366-imported-level.png",
+    "rating": 4.8,
+    "reviews": 47,
+    "badge": "Magnetic Level",
+    "quickSpecs": [
+      "Model: 9366",
+      "12\" / 18\" / 24\"",
+      "Strong Magnet",
+      "3 Variants"
+    ],
+    "specs": {
+      "Model No.": "9366",
+      "Series": "Imported Magnetic Levels",
+      "Available Sizes": "12\", 18\", 24\"",
+      "Variants": "Silver Level (12\") & Multi-Colour Level (18\", 24\")"
+    },
+    "specTable": {
+      "headers": [
+        "Model No.",
+        "Description",
+        "Size",
+        "Packing"
+      ],
+      "rows": [
+        [
+          "9366",
+          "Silver Level",
+          "12\"",
+          "120 Pcs."
+        ],
+        [
+          "9366",
+          "Multi colour Level",
+          "18\"",
+          "60 Pcs."
+        ],
+        [
+          "9366",
+          "Multi colour Level",
+          "24\"",
+          "60 Pcs."
+        ]
+      ]
+    },
+    "description": "Heavy-duty Imported Magnetic Spirit Level (Model 9366) in Silver (12\") and Multi-Colour (18\", 24\") variants for commercial construction and precision fabrication."
+  },
+  {
+    "id": 9338,
+    "name": "Yorker Wire Stripper 132mm (150B) (9338)",
+    "brand": "Yorker",
+    "series": "Hand Tools",
+    "category": "handtools",
+    "categorySlugs": [
+      "hand-tools",
+      "plier"
+    ],
+    "price": 0,
+    "mrp": 0,
+    "image": "assets/images/products/prod-9338-wire-stripper.png",
+    "rating": 4.7,
+    "reviews": 51,
+    "badge": "Made in India",
+    "quickSpecs": [
+      "Model: 9338",
+      "132mm (150B)",
+      "Spring Loaded",
+      "Pack: 600 Pcs."
+    ],
+    "specs": {
+      "Model No.": "9338",
+      "Size": "132 mm (150B)",
+      "Grip": "Insulated Comfort Sleeve",
+      "Packing": "600 Pcs.",
+      "Stock Status": "Available"
+    },
+    "description": "Precision-ground Yorker Wire Stripper 132mm (Model 9338 / 150B) for fast insulation stripping and copper/aluminium electrical wire trimming."
+  },
+  {
+    "id": 9356,
+    "name": "Yorker Notch Trowel 5x12\" (9356)",
+    "brand": "Yorker",
+    "series": "Hand Tools",
+    "category": "handtools",
+    "categorySlugs": [
+      "hand-tools"
+    ],
+    "price": 0,
+    "mrp": 0,
+    "image": "assets/images/products/prod-9356-notch-trowel.png",
+    "rating": 4.8,
+    "reviews": 38,
+    "badge": "Tile & Masonry",
+    "quickSpecs": [
+      "Model: 9356",
+      "Size: 5x12\"",
+      "Hardened Blade",
+      "Pack: 144 Pcs."
+    ],
+    "specs": {
+      "Model No.": "9356",
+      "Size": "5 x 12 Inch",
+      "Handle": "Ergonomic High-Impact Grip",
+      "Packing": "144 Pcs.",
+      "Stock Status": "Available"
+    },
+    "description": "Heavy-duty square-notched adhesive spreading trowel 5x12\" (Model 9356) for floor tile, wall tile, and marble adhesive application."
+  },
+  {
+    "id": 9359,
+    "name": "Yorker Wall Scraper Heavy Duty (9359)",
+    "brand": "Yorker",
+    "series": "Hand Tools",
+    "category": "handtools",
+    "categorySlugs": [
+      "hand-tools"
+    ],
+    "price": 0,
+    "mrp": 0,
+    "image": "assets/images/products/prod-9359-wall-scraper.png",
+    "rating": 4.8,
+    "reviews": 45,
+    "badge": "Yorker OEM",
+    "quickSpecs": [
+      "Model: 9359",
+      "2\" / 3\" / 4\" / 6\"",
+      "Soft Grip",
+      "Pack: 240 Pcs."
+    ],
+    "specs": {
+      "Model No.": "9359",
+      "Available Widths": "2-inch, 3-inch, 4-inch, 6-inch",
+      "Packing": "240 Pcs.",
+      "Stock Status": "Available"
+    },
+    "specTable": {
+      "headers": [
+        "Model No.",
+        "Size",
+        "Packing",
+        "Status"
+      ],
+      "rows": [
+        [
+          "9359",
+          "2-inch",
+          "240 Pcs.",
+          "Available"
+        ],
+        [
+          "9359",
+          "3-inch",
+          "240 Pcs.",
+          "Available"
+        ],
+        [
+          "9359",
+          "4-inch",
+          "240 Pcs.",
+          "Available"
+        ],
+        [
+          "9359",
+          "6-inch",
+          "240 Pcs.",
+          "Available"
+        ]
+      ]
+    },
+    "description": "Flexible stainless steel blade putty knife and wall scraper (Model 9359) in 2\", 3\", 4\", and 6\" widths with non-slip ergonomic handle."
+  },
+  {
+    "id": 9371,
+    "name": "Yorker Pro Pruning Saw Redcover 350mm (GT16)",
+    "brand": "Yorker",
+    "series": "Gardening Tools",
+    "category": "gardening",
+    "categorySlugs": [
+      "gardening-tools",
+      "gardening",
+      "pro-series"
+    ],
+    "price": 0,
+    "mrp": 0,
+    "image": "assets/images/products/prod-gt16-redcover.png",
+    "rating": 4.9,
+    "reviews": 36,
+    "badge": "Pro Series",
+    "quickSpecs": [
+      "Model: GT16",
+      "350 mm Blade",
+      "With Red Holster",
+      "Pack: 80 Pcs."
+    ],
+    "specs": {
+      "Model No.": "GT16",
+      "Size": "350 mm",
+      "Sheath": "Heavy-Duty Red Safety Cover",
+      "Packing": "80 Pcs.",
+      "Stock Status": "Available"
+    },
+    "description": "Yorker Pro Series 350mm curved pruning saw (GT16) supplied with durable red safety scabbard for orchard, landscaping, and branch cutting."
+  },
+  {
+    "id": 9372,
+    "name": "Yorker Pro Pruning Saw Blackcover 350mm (GT17)",
+    "brand": "Yorker",
+    "series": "Gardening Tools",
+    "category": "gardening",
+    "categorySlugs": [
+      "gardening-tools",
+      "gardening",
+      "pro-series"
+    ],
+    "price": 0,
+    "mrp": 0,
+    "image": "assets/images/products/prod-gt17-blackcover.png",
+    "rating": 4.9,
+    "reviews": 33,
+    "badge": "Pro Series",
+    "quickSpecs": [
+      "Model: GT17",
+      "350 mm Blade",
+      "With Black Holster",
+      "Pack: 80 Pcs."
+    ],
+    "specs": {
+      "Model No.": "GT17",
+      "Size": "350 mm",
+      "Sheath": "Heavy-Duty Black Safety Cover",
+      "Packing": "80 Pcs.",
+      "Stock Status": "Available"
+    },
+    "description": "Yorker Pro Series 350mm curved pruning saw (GT17) with protective black belt holster and hardened impulse-tempered teeth."
+  },
+  {
+    "id": 9373,
+    "name": "Yorker Pro Scissor Saw Two-Colour Handle 270mm (GT18)",
+    "brand": "Yorker",
+    "series": "Gardening Tools",
+    "category": "gardening",
+    "categorySlugs": [
+      "gardening-tools",
+      "gardening",
+      "pro-series"
+    ],
+    "price": 0,
+    "mrp": 0,
+    "image": "assets/images/products/prod-gt18-scissor-saw.png",
+    "rating": 4.8,
+    "reviews": 29,
+    "badge": "Pro Series",
+    "quickSpecs": [
+      "Model: GT18",
+      "270 mm Blade",
+      "Two-Colour Grip",
+      "Pack: 150 Pcs."
+    ],
+    "specs": {
+      "Model No.": "GT18",
+      "Size": "270 mm",
+      "Handle": "Ergonomic Dual-Tone Non-Slip Grip",
+      "Packing": "150 Pcs.",
+      "Stock Status": "Available"
+    },
+    "description": "Yorker Pro 270mm Scissor Saw (GT18) with contoured two-colour handle and precision-ground teeth for effortless fast garden pruning."
   }
 ];

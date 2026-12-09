@@ -86,11 +86,224 @@ const PAGE_STEP = 24;
 
 function matchesCategory(p, cat) {
   if (!cat || cat === "all") return true;
-  const target = cat.toLowerCase();
+  const raw = cat.toLowerCase();
+  if (raw === "wishlist") return wishlist.includes(p.id);
+  const target = raw === "agriculture" ? "gardening" : raw;
   if (p.category && p.category.toLowerCase() === target) return true;
   if (p.categorySlugs && p.categorySlugs.some(s => s.toLowerCase() === target)) return true;
   if (p.series && p.series.toLowerCase().includes(target)) return true;
   return false;
+}
+
+const PAGE_META = {
+  "home": { nav: "home", title: "Yorker Tools Centre – Power Tools & Hand Tools Manufacturer in Delhi", label: "Home", desc: "" },
+  "all": { nav: "power-tools", title: "All 316 Tools Catalog | Yorker Tools Centre", label: "All Tools", desc: "Browse our complete industrial catalog of power tools, cordless machines, measuring instruments, spirit levels, hand tools, gardening tools, and spares." },
+  "power-tools": { nav: "power-tools", title: "Power Tools | Yorker Tools Centre", label: "Power Tools", desc: "Heavy-duty drills, angle grinders, marble cutters, rotary hammers & blowers across Pro, Gold, and Googly Series." },
+  "yorker-pro-series": { nav: "power-tools", title: "Yorker Pro Series | Yorker Tools Centre", label: "Yorker Pro Series", desc: "High-torque professional grade industrial power tools engineered for continuous jobsite workloads." },
+  "yorker-gold-series": { nav: "power-tools", title: "Yorker Gold Series | Yorker Tools Centre", label: "Yorker Gold Series", desc: "Premium Yorker Gold Series grinders, marble cutters, heat guns, and factory direct machines." },
+  "yorker-googly-series": { nav: "power-tools", title: "Yorker Googly Series | Yorker Tools Centre", label: "Yorker Googly Series", desc: "Best-selling Googly Series angle grinders, drills, and rotary hammers built for rugged daily construction use." },
+  "cordless": { nav: "cordless", title: "21V Cordless Power Tools | Yorker Tools Centre", label: "Cordless Tools", desc: "Brushless 21V lithium-ion cordless drills, impact wrenches, angle grinders, blowers, and tile vibrators." },
+  "diamond-blades": { nav: "power-tools", title: "Diamond Saw Blades | Yorker Tools Centre", label: "Diamond Saw Blades", desc: "Super thin turbo, zero-chipping, glass cutting, cup wheels & concrete diamond blades." },
+  "tct-blades": { nav: "power-tools", title: "TCT Saw Blades | Yorker Tools Centre", label: "TCT Saw Blades", desc: "Tungsten carbide-tipped circular saw blades for clean timber, plywood, and aluminium cutting." },
+  "abrasives": { nav: "power-tools", title: "Abrasives & Cut Off Wheels | Yorker Tools Centre", label: "Abrasives", desc: "Ultra-fast cut-off wheels, zirconia flap discs, polishing pads, and grinding wheels." },
+  "measuring": { nav: "measuring", title: "Measuring Tapes & Laser Distance Meters | Yorker Tools Centre", label: "Measuring Tapes & Meters", desc: "Pocket measuring tapes, fiberglass open-reel tapes, and LDM-50 / LDM-120 digital laser distance meters." },
+  "spirit-level": { nav: "spirit-level", title: "Spirit Levels (Pro, PVC & Magnetic) | Yorker Tools Centre", label: "Spirit Levels", desc: "Pro Aluminium Magnetic & Non-Magnetic levels, Yorker PVC levels, and Imported Magnetic Compass levels." },
+  "handtools": { nav: "handtools", title: "Hand Tools | Yorker Tools Centre", label: "Hand Tools", desc: "Screwdrivers, pliers, wire strippers, hammers, pipe wrenches, bolt cutters, hacksaw frames, files & wall scrapers." },
+  "gardening": { nav: "gardening", title: "Gardening Tools | Yorker Tools Centre", label: "Gardening Tools", desc: "Flower cutters, secateurs, lever spray guns, folding & holster pruning saws, grass cutter blades & garden kits (GT01–GT18)." },
+  "accessories": { nav: "accessories", title: "Power Tools Accessories & Bits | Yorker Tools Centre", label: "Accessories & Bits", desc: "SDS drill bits, hinges hole saws, diamond core bits, power bits, nut runners & saw chains." },
+  "spares": { nav: "accessories", title: "Spares & Armatures | Yorker Tools Centre", label: "Spares & Armatures", desc: "Genuine Yorker armatures, carbon brushes, switches, and replacement internals." },
+  "other-brands": { nav: "accessories", title: "Other Partner Brands | Yorker Tools Centre", label: "Other Brands", desc: "Genuine Gentleman, D-Wall, Snick, and Third Eye partner industrial tools & cutters." },
+  "wishlist": { nav: "home", title: "Saved Wishlist | Yorker Tools Centre", label: "Saved Wishlist", desc: "Your shortlisted Yorker tools ready for cart checkout or wholesale quotation." },
+  "search": { nav: "home", title: "Search Results | Yorker Tools Centre", label: "Search Results", desc: "Matching tools across the complete Yorker Tools Centre catalog." },
+  "about": { nav: "about", title: "About Us | Yorker Tools Centre", label: "About Us", desc: "15+ years of trusted manufacturing and pan-India distribution from Chawri Bazar, New Delhi." },
+  "dealers": { nav: "dealers", title: "Authorized Dealers & Outlets | Yorker Tools Centre", label: "Authorized Dealers", desc: "Locate official Yorker outlets and wholesale distribution hubs across India." },
+  "contact": { nav: "contact", title: "Contact Us | Yorker Tools Centre", label: "Contact Us", desc: "Get in touch with our Chawri Bazar Delhi headquarters for direct wholesale, bulk orders, and support." },
+  "careers": { nav: "careers", title: "Careers at Yorker Tools Centre", label: "Careers", desc: "Explore open roles and apply to join our growing Delhi & pan-India hardware team." }
+};
+
+const SUBFILTER_LABELS = {
+  "wishlist": "Saved Wishlist",
+  "yorker-pro-series": "Yorker Pro Series",
+  "yorker-gold-series": "Yorker Gold Series",
+  "yorker-googly-series": "Yorker Googly Series",
+  "googly series": "Yorker Googly Series"
+};
+
+let currentPageKey = "home";
+
+function getPageMeta(pageKey) {
+  const norm = (pageKey || "home").toLowerCase();
+  const mapped = norm === "agriculture" ? "gardening" : (norm === "googly series" ? "yorker-googly-series" : norm);
+  return { key: mapped, meta: PAGE_META[mapped] || PAGE_META["all"] };
+}
+
+function updateActiveNavLink(navKey) {
+  document.querySelectorAll("#siteNav .nav-item").forEach(li => {
+    const isMatch = (li.dataset.nav || "").toLowerCase() === navKey;
+    li.classList.toggle("active", isMatch);
+    const link = li.querySelector(".nav-link");
+    if (link) {
+      if (isMatch) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
+    }
+  });
+  document.querySelectorAll(".mobile-bottom-nav .bottom-nav-item").forEach(item => {
+    const key = item.dataset.bottomNav;
+    if (!key) return;
+    item.classList.toggle("active", key === navKey || (navKey === "all" && key === "all") || (navKey === "wishlist" && key === "wishlist"));
+  });
+}
+
+function setSectionHidden(id, isHidden) {
+  const el = document.getElementById(id);
+  if (el) el.hidden = isHidden;
+}
+
+function navigateTo(pageKey, e = null, options = {}) {
+  if (e) {
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.button === 1) return true;
+    e.preventDefault();
+  }
+
+  closeMobileMenu();
+  const suggestionsBox = document.getElementById("searchSuggestions");
+  if (suggestionsBox) suggestionsBox.style.display = "none";
+  if (document.activeElement && document.activeElement.closest(".site-nav")) {
+    document.activeElement.blur();
+  }
+
+  const { key, meta } = getPageMeta(pageKey);
+  currentPageKey = key;
+
+  const isHome = key === "home";
+  const isAbout = key === "about";
+  const isDealers = key === "dealers";
+  const isContact = key === "contact";
+  const isCareers = key === "careers";
+  const isCatalogPage = !isHome && !isAbout && !isDealers && !isContact && !isCareers;
+
+  // Toggle visibility of page containers so every page renders independently
+  setSectionHidden("homeHeroSection", !isHome);
+  setSectionHidden("homeFeaturesSection", !(isHome || isAbout));
+  setSectionHidden("about", !(isHome || isAbout));
+  setSectionHidden("categories", !isHome);
+  setSectionHidden("products", !(isHome || isCatalogPage));
+  setSectionHidden("homeCtaBanner", isDealers || isContact || isCareers);
+
+  setSectionHidden("pageHeaderBanner", isHome);
+  setSectionHidden("dealersPage", !isDealers);
+  setSectionHidden("contactPage", !isContact);
+  setSectionHidden("careersPage", !isCareers);
+
+  // Page Header Banner content
+  if (!isHome) {
+    const bc = document.getElementById("pageBreadcrumbCurrent");
+    const titleEl = document.getElementById("pageHeaderTitle");
+    const descEl = document.getElementById("pageHeaderDesc");
+    const searchQ = (options.query || "").trim();
+    if (key === "search" && searchQ) {
+      if (bc) bc.textContent = `Search: "${searchQ}"`;
+      if (titleEl) titleEl.textContent = `Search Results for "${searchQ}"`;
+      if (descEl) descEl.textContent = meta.desc;
+    } else {
+      if (bc) bc.textContent = meta.label;
+      if (titleEl) titleEl.textContent = meta.label;
+      if (descEl) descEl.textContent = meta.desc;
+    }
+  }
+
+  document.title = meta.title;
+  updateActiveNavLink(isCatalogPage ? (PAGE_META[key]?.nav || "all") : meta.nav);
+
+  if (isHome) {
+    catalogSearchQuery = "";
+    const inlineInput = document.getElementById("catalogSearchInput");
+    if (inlineInput) inlineInput.value = "";
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.category === "all");
+    });
+    renderProducts("all", currentSort, true);
+  } else if (isCatalogPage) {
+    if (key === "search") {
+      catalogSearchQuery = (options.query || "").trim();
+      const inlineInput = document.getElementById("catalogSearchInput");
+      if (inlineInput) inlineInput.value = catalogSearchQuery;
+      document.querySelectorAll(".filter-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.category === "all");
+      });
+      renderProducts("all", currentSort, true);
+    } else {
+      if (!options.keepSearch) {
+        catalogSearchQuery = "";
+        const inlineInput = document.getElementById("catalogSearchInput");
+        if (inlineInput) inlineInput.value = "";
+      }
+      const catArg = key;
+      let matchedPill = false;
+      document.querySelectorAll(".filter-btn").forEach(btn => {
+        const isMatch = btn.dataset.category.toLowerCase() === catArg.toLowerCase();
+        btn.classList.toggle("active", isMatch);
+        if (isMatch) matchedPill = true;
+      });
+      if (!matchedPill && catArg.includes("yorker-") && catArg.includes("-series")) {
+        const ptBtn = document.querySelector('.filter-btn[data-category="power-tools"]');
+        if (ptBtn) ptBtn.classList.add("active");
+      }
+      renderProducts(catArg, currentSort, true);
+    }
+  } else if (isDealers) {
+    const dpInput = document.getElementById("dealerPageSearchInput");
+    if (dpInput) dpInput.value = "";
+    renderDealers("");
+  } else if (isAbout) {
+    const statEls = [
+      { id: "statCustomers", text: "50,000+" },
+      { id: "statExperience", text: "15+" },
+      { id: "statProducts", text: "500+" }
+    ];
+    statEls.forEach(s => {
+      const el = document.getElementById(s.id);
+      if (el) el.textContent = s.text;
+    });
+  }
+
+  // Reveal elements immediately cleanly if GSAP hasn't animated them yet
+  document.querySelectorAll(".section-title, .intro-desc, .category-card").forEach(el => {
+    el.style.opacity = "1";
+    el.style.transform = "none";
+  });
+
+  if (!options.skipPushState && window.history && window.history.pushState) {
+    let url = window.location.pathname;
+    if (key === "search" && options.query) {
+      url += `?page=search&q=${encodeURIComponent(options.query)}`;
+    } else if (key !== "home") {
+      url += `?page=${encodeURIComponent(key)}`;
+    }
+    if (window.location.pathname + window.location.search !== url) {
+      window.history.pushState({ page: key, query: options.query || "" }, "", url);
+    }
+  }
+
+  if (!options.skipScroll) {
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
+  return false;
+}
+
+function filterBy(cat) {
+  navigateTo(cat || "all");
+}
+
+function openWishlistView() {
+  closeMobileMenu();
+  if (wishlist.length === 0) {
+    showToast("Your wishlist is empty — tap ❤️ on any tool to save it!");
+    navigateTo("all");
+    return;
+  }
+  navigateTo("wishlist");
+  showToast(`Showing ${wishlist.length} saved item${wishlist.length > 1 ? "s" : ""} in your Wishlist`);
 }
 
 function matchesQuery(p, q) {
@@ -150,10 +363,14 @@ function renderProducts(categoryFilter = currentCategory, sortBy = currentSort, 
   const visibleItems = filtered.slice(0, visibleLimit);
   const countEl = document.getElementById("catalogCountText");
   if (countEl) {
+    const activeLabel = SUBFILTER_LABELS[(currentCategory || "").toLowerCase()];
+    const resetLink = activeLabel
+      ? ` in <strong>${activeLabel}</strong> • <a href="javascript:void(0)" onclick="resetCatalogFilters()" style="color:var(--primary);text-decoration:underline;">Show All</a>`
+      : "";
     if (filtered.length === 0) {
       countEl.innerHTML = `No products matched your filter. <a href="javascript:void(0)" onclick="resetCatalogFilters()" style="color:var(--primary);text-decoration:underline;">Reset filters</a>`;
     } else {
-      countEl.innerHTML = `Showing <span>1–${visibleItems.length}</span> of <span>${filtered.length}</span> Yorker tools`;
+      countEl.innerHTML = `Showing <span>1–${visibleItems.length}</span> of <span>${filtered.length}</span> Yorker tools${resetLink}`;
     }
   }
 
@@ -168,7 +385,10 @@ function renderProducts(categoryFilter = currentCategory, sortBy = currentSort, 
   } else {
     productsGrid.innerHTML = visibleItems.map(p => {
       const isWishlisted = wishlist.includes(p.id);
-      const hasPrice = p.price && p.price > 0;
+      const qvQty = document.getElementById("qvQtyInput");
+  if (qvQty) qvQty.value = 1;
+
+  const hasPrice = p.price && p.price > 0;
       const discount = hasPrice && p.mrp > p.price ? Math.round(((p.mrp - p.price) / p.mrp) * 100) : 0;
       const waText = encodeURIComponent(`Hello Yorker Tools Centre, please share wholesale price & availability for: ${p.name}`);
 
@@ -255,28 +475,33 @@ function renderProducts(categoryFilter = currentCategory, sortBy = currentSort, 
   }
 
   // Fast GSAP Entrance Animation for Product Cards (capped stagger)
-  if (window.gsap) {
+  const cards = document.querySelectorAll(".product-card");
+  if (window.gsap && cards.length > 0) {
     try {
-      gsap.fromTo(".product-card",
+      gsap.fromTo(cards,
         { opacity: 0, y: 16 },
         { opacity: 1, y: 0, duration: 0.3, stagger: { amount: 0.25 }, ease: "power2.out", clearProps: "transform" }
       );
     } catch (e) {
-      document.querySelectorAll(".product-card").forEach(c => c.style.opacity = 1);
+      cards.forEach(c => c.style.opacity = 1);
     }
   } else {
-    document.querySelectorAll(".product-card").forEach(c => c.style.opacity = 1);
+    cards.forEach(c => c.style.opacity = 1);
   }
 }
 
 function resetCatalogFilters() {
-  catalogSearchQuery = "";
-  const inlineInput = document.getElementById("catalogSearchInput");
-  if (inlineInput) inlineInput.value = "";
-  document.querySelectorAll(".filter-btn").forEach(b => {
-    b.classList.toggle("active", b.dataset.category === "all");
-  });
-  renderProducts("all", currentSort, true);
+  if (currentPageKey !== "home") {
+    navigateTo("all");
+  } else {
+    catalogSearchQuery = "";
+    const inlineInput = document.getElementById("catalogSearchInput");
+    if (inlineInput) inlineInput.value = "";
+    document.querySelectorAll(".filter-btn").forEach(b => {
+      b.classList.toggle("active", b.dataset.category === "all");
+    });
+    renderProducts("all", currentSort, true);
+  }
 }
 
 function buyNow(id) {
@@ -387,6 +612,9 @@ function openQuickView(id) {
   const p = PRODUCTS.find(prod => prod.id === id);
   if (!p || !quickViewModal) return;
 
+  const qvQty = document.getElementById("qvQtyInput");
+  if (qvQty) qvQty.value = 1;
+
   const hasPrice = p.price && p.price > 0;
   document.getElementById("qvImg").src = p.image;
   document.getElementById("qvBrand").textContent = p.series + " • Yorker Tools Centre Delhi";
@@ -451,17 +679,17 @@ function closeQuickView() {
 }
 
 function openDealerModal() {
-  if (dealerModal) {
-    dealerModal.classList.add("open");
-    renderDealers();
-  }
+  navigateTo("dealers");
 }
 function closeDealerModal() {
   if (dealerModal) dealerModal.classList.remove("open");
 }
 function renderDealers(query = "") {
-  const container = document.getElementById("dealerListContainer");
-  if (!container) return;
+  const containers = [
+    document.getElementById("dealerListContainer"),
+    document.getElementById("dealerPageListContainer")
+  ].filter(Boolean);
+  if (containers.length === 0) return;
 
   const q = query.toLowerCase().trim();
   const filtered = DEALERS.filter(d => 
@@ -470,21 +698,104 @@ function renderDealers(query = "") {
     d.name.toLowerCase().includes(q)
   );
 
-  if (filtered.length === 0) {
-    container.innerHTML = `<p style="padding:20px;text-align:center;color:#64748b;">No outlets found for "${query}". Call our Chawri Bazar Delhi Head Office directly at +91 99991 18454.</p>`;
-    return;
-  }
-
-  container.innerHTML = filtered.map(d => `
-    <div style="background:#f8fafc;padding:16px;border-radius:10px;border:1px solid #e2e8f0;margin-bottom:12px;transition:var(--transition);" onmouseover="this.style.borderColor='#cbd5e1'" onmouseout="this.style.borderColor='#e2e8f0'">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-        <strong style="color:#0f172a;font-size:15px;font-family:var(--font-display);">${d.name}</strong>
-        <span style="background:#fff1f2;color:#d32f2f;font-size:11px;font-weight:800;padding:2px 8px;border-radius:4px;">${d.city}, ${d.state}</span>
+  const html = filtered.length === 0
+    ? `<p style="padding:20px;text-align:center;color:#64748b;grid-column:1/-1;">No outlets found for "${query}". Call our Chawri Bazar Delhi Head Office directly at +91 99991 18454.</p>`
+    : filtered.map(d => `
+      <div class="dealer-card" style="background:#f8fafc;padding:18px;border-radius:12px;border:1px solid #e2e8f0;transition:var(--transition);" onmouseover="this.style.borderColor='#cbd5e1'" onmouseout="this.style.borderColor='#e2e8f0'">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+          <strong style="color:#0f172a;font-size:15.5px;font-family:var(--font-display);">${d.name}</strong>
+          <span style="background:#fff1f2;color:#d32f2f;font-size:11px;font-weight:800;padding:3px 9px;border-radius:4px;white-space:nowrap;">${d.city}, ${d.state}</span>
+        </div>
+        <p style="font-size:13.5px;color:#475569;margin-bottom:10px;line-height:1.5;">📍 ${d.address}</p>
+        <a href="tel:${d.phone.replace(/[^0-9]/g, '')}" style="color:#d32f2f;font-weight:700;font-size:13.5px;display:inline-flex;align-items:center;gap:4px;">📞 Call Store: ${d.phone}</a>
       </div>
-      <p style="font-size:13px;color:#475569;margin-bottom:8px;">📍 ${d.address}</p>
-      <a href="tel:${d.phone.replace(/[^0-9]/g, '')}" style="color:#d32f2f;font-weight:700;font-size:13px;display:inline-flex;align-items:center;gap:4px;">📞 Call Store: ${d.phone}</a>
-    </div>
-  `).join("");
+    `).join("");
+
+  containers.forEach(c => { c.innerHTML = html; });
+}
+
+function openCareerModal() {
+  navigateTo("careers");
+}
+
+function closeCareerModal() {
+  const modal = document.getElementById("careerModal");
+  if (!modal) return;
+  if (typeof modal.close === "function" && modal.open) {
+    modal.close();
+  } else {
+    modal.removeAttribute("open");
+  }
+}
+
+function selectCareerRole(btn, roleName, selectId = "careerRole") {
+  const scope = btn ? btn.closest(".career-roles-grid") : document;
+  (scope || document).querySelectorAll(".career-role-card").forEach(c => c.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+  const select = document.getElementById(selectId);
+  if (select) select.value = roleName;
+}
+
+function openInfoModal(title, bodyHtml, badgeText = "Yorker Customer Care") {
+  const modal = document.getElementById("infoModal");
+  if (!modal) return;
+  const titleEl = document.getElementById("infoModalTitle");
+  const badgeEl = document.getElementById("infoModalBadge");
+  const bodyEl = document.getElementById("infoModalBody");
+  if (titleEl) titleEl.textContent = title;
+  if (badgeEl) badgeEl.textContent = badgeText;
+  if (bodyEl) bodyEl.innerHTML = bodyHtml;
+  if (typeof modal.showModal === "function") {
+    if (!modal.open) modal.showModal();
+  } else {
+    modal.setAttribute("open", "");
+  }
+}
+
+function closeInfoModal() {
+  const modal = document.getElementById("infoModal");
+  if (!modal) return;
+  if (typeof modal.close === "function" && modal.open) {
+    modal.close();
+  } else {
+    modal.removeAttribute("open");
+  }
+}
+
+function submitCareerApplication(e, mode = "modal") {
+  e.preventDefault();
+  const isPage = mode === "page";
+  const name = document.getElementById(isPage ? "careerPageName" : "careerName")?.value.trim() || "";
+  const phone = document.getElementById(isPage ? "careerPagePhone" : "careerPhone")?.value.trim() || "";
+  const email = document.getElementById(isPage ? "careerPageEmail" : "careerEmail")?.value.trim() || "";
+  const role = document.getElementById(isPage ? "careerPageRole" : "careerRole")?.value || "";
+  const msg = document.getElementById(isPage ? "careerPageMessage" : "careerMessage")?.value.trim() || "";
+
+  const waText = encodeURIComponent(
+    `Hello Yorker Tools Centre HR Team,\n\nI would like to apply for: ${role}\nName: ${name}\nPhone: ${phone}\nEmail: ${email}${msg ? `\nNotes: ${msg}` : ""}`
+  );
+  window.open(`https://wa.me/919999118454?text=${waText}`, "_blank", "noopener");
+  showToast(`Application prepared for ${role}! Redirecting to WhatsApp HR.`);
+  e.target.reset();
+  const roleSelectId = isPage ? "careerPageRole" : "careerRole";
+  const firstRoleCard = e.target.closest(".page-panel, .yorker-dialog")?.querySelector(".career-role-card");
+  if (firstRoleCard) selectCareerRole(firstRoleCard, "Field Sales & Territory Manager", roleSelectId);
+  if (!isPage) closeCareerModal();
+}
+
+function submitContactEnquiry(e) {
+  e.preventDefault();
+  const name = document.getElementById("contactName")?.value.trim() || "";
+  const phone = document.getElementById("contactPhone")?.value.trim() || "";
+  const city = document.getElementById("contactCity")?.value.trim() || "";
+  const msg = document.getElementById("contactMessage")?.value.trim() || "";
+
+  const waText = encodeURIComponent(
+    `Hello Yorker Tools Centre Sales Desk,\n\nName / Firm: ${name}\nPhone: ${phone}${city ? `\nCity / State: ${city}` : ""}\nRequirement: ${msg}`
+  );
+  window.open(`https://wa.me/919999118454?text=${waText}`, "_blank", "noopener");
+  showToast("Enquiry ready! Redirecting to WhatsApp Sales (+91 99991 18454).");
+  e.target.reset();
 }
 
 function showToast(message) {
@@ -562,15 +873,12 @@ function setupSearch() {
     searchForm.addEventListener("submit", (e) => {
       e.preventDefault();
       const val = searchInput.value.trim();
-      catalogSearchQuery = val;
-      if (inlineSearch) inlineSearch.value = val;
       suggestionsBox.style.display = "none";
-      renderProducts("all", currentSort, true);
-      document.querySelectorAll(".filter-btn").forEach(b => {
-        b.classList.toggle("active", b.dataset.category === "all");
-      });
-      const prodSec = document.getElementById("products");
-      if (prodSec) prodSec.scrollIntoView({ behavior: "smooth" });
+      if (!val) {
+        navigateTo("all");
+      } else {
+        navigateTo("search", null, { query: val });
+      }
     });
   }
 
@@ -611,14 +919,58 @@ function setupSearch() {
 
 function proceedToCheckout() {
   if (cart.length === 0) {
-    alert("Your Yorker cart is empty!");
+    showToast("Your Yorker cart is empty!");
     return;
   }
   const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
-  alert(`Thank you for choosing Yorker Tools Centre!\n\nOrder Summary:\nTotal Items: ${cart.length}\nOrder Amount: ${formatINR(subtotal)}\nFree Pan-India Delivery Unlocked!\n\nOrder dispatched from Yorker Tools Centre Delhi (5093, Chawri Bazar, Lal Kuan, Delhi 110006).\nPhone: +91 99991 18454\nEmail: Sales@yorkertoolscentre.com`);
+  const freeShipping = subtotal >= 999;
+  const itemsLines = cart.map(item => `• ${item.name} × ${item.qty} = ${formatINR(item.price * item.qty)}`);
+  const waMsg = encodeURIComponent(
+    `Hello Yorker Tools Centre,\nI would like to place an order:\n\n${itemsLines.join("\n")}\n\nSubtotal: ${formatINR(subtotal)}\nDelivery: ${freeShipping ? "Free Pan-India Delivery" : "Standard Courier"}`
+  );
+  const summaryHtml = `
+    <div style="font-size:14px;line-height:1.65;color:var(--text-main);">
+      <ul style="list-style:none;padding:0;margin:0 0 14px;border-top:1px solid var(--border);">
+        ${cart.map(item => `
+          <li style="display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed var(--border);">
+            <span>${item.name} <strong>× ${item.qty}</strong></span>
+            <strong>${formatINR(item.price * item.qty)}</strong>
+          </li>
+        `).join("")}
+      </ul>
+      <div style="display:flex;justify-content:space-between;font-size:16px;font-weight:800;margin-bottom:8px;">
+        <span>Order Subtotal</span>
+        <span style="color:var(--primary);">${formatINR(subtotal)}</span>
+      </div>
+      <p style="font-size:13px;padding:10px 12px;border-radius:8px;background:var(--bg-subtle);margin-bottom:14px;">
+        ${freeShipping
+          ? "<strong>🎉 Free Pan-India Delivery Unlocked!</strong>"
+          : `Standard shipping applies (Add <strong>${formatINR(999 - subtotal)}</strong> more for Free Pan-India Delivery).`}
+      </p>
+      <p style="font-size:12.5px;color:var(--text-muted);margin-bottom:16px;">
+        Dispatched from 5093, Chawri Bazar, Lal Kuan, Delhi 110006 • +91 99991 18454 • Sales@yorkertoolscentre.com
+      </p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a href="https://wa.me/919999118454?text=${waMsg}" target="_blank" rel="noopener"
+           onclick="confirmCartOrder()"
+           class="btn btn-primary" style="flex:1;background:#16a34a;justify-content:center;text-align:center;">
+          Confirm Order via WhatsApp
+        </a>
+        <button type="button" class="btn btn-secondary" onclick="closeInfoModal()" style="color:var(--dark);border-color:var(--border);">
+          Continue Shopping
+        </button>
+      </div>
+    </div>
+  `;
+  closeCart();
+  openInfoModal("Order Summary & Dispatch", summaryHtml, "Direct Delhi Dispatch");
+}
+
+function confirmCartOrder() {
   cart = [];
   saveCart();
-  closeCart();
+  closeInfoModal();
+  showToast("Order details opened in WhatsApp! Our Delhi team will confirm dispatch shortly.");
 }
 
 function toggleMobileMenu() {
@@ -634,7 +986,14 @@ function toggleMobileMenu() {
 function closeMobileMenu() {
   const nav = document.getElementById("siteNav");
   const overlay = document.getElementById("mobileNavOverlay");
-  if (nav) nav.classList.remove("open");
+  if (nav) {
+    nav.classList.remove("open");
+    nav.querySelectorAll(".nav-item.submenu-open").forEach(el => {
+      el.classList.remove("submenu-open");
+      const btn = el.querySelector(".submenu-toggle-btn");
+      if (btn) btn.setAttribute("aria-expanded", "false");
+    });
+  }
   if (overlay) overlay.classList.remove("open");
   document.body.classList.remove("menu-locked");
 }
@@ -699,7 +1058,7 @@ function initGSAPAnimations() {
     // Fallback if GSAP is blocked or offline
     const countStats = [
       { id: "statCustomers", text: "50,000+" },
-      { id: "statExperience", text: "15+ Years" },
+      { id: "statExperience", text: "15+" },
       { id: "statProducts", text: "500+" }
     ];
     countStats.forEach(s => {
@@ -751,7 +1110,7 @@ function initGSAPAnimations() {
       // Animated Numbers Counter for Stats
       const countStats = [
         { id: "statCustomers", target: 50000, suffix: "+" },
-        { id: "statExperience", target: 15, suffix: "+ Years" },
+        { id: "statExperience", target: 15, suffix: "+" },
         { id: "statProducts", target: 500, suffix: "+" }
       ];
 
@@ -779,15 +1138,29 @@ function initGSAPAnimations() {
   }
 }
 
-// Initializer
+  // Initializer
 document.addEventListener("DOMContentLoaded", () => {
   updateFilterTabCounts();
-  renderProducts();
   renderCart();
   updateWishlistBadges();
   startSlider();
   setupSliderTouch();
   setupSearch();
+
+  // Route from initial query parameter (?page=...)
+  const params = new URLSearchParams(window.location.search);
+  const initialPage = params.get("page") || "home";
+  const initialQuery = params.get("q") || "";
+  navigateTo(initialPage, null, { query: initialQuery, skipPushState: true, skipScroll: true });
+
+  window.addEventListener("popstate", () => {
+    const p = new URLSearchParams(window.location.search);
+    navigateTo(p.get("page") || "home", null, {
+      query: p.get("q") || "",
+      skipPushState: true,
+      skipScroll: false
+    });
+  });
 
   // Sort dropdown
   const sortSelect = document.getElementById("sortSelect");
@@ -797,12 +1170,15 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Filter Buttons
+  // Filter Buttons -> switch page cleanly & update URL
   document.querySelectorAll(".filter-btn").forEach(btn => {
     btn.addEventListener("click", () => {
-      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      renderProducts(btn.dataset.category);
+      const cat = btn.dataset.category || "all";
+      if (currentPageKey === "home") {
+        navigateTo(cat);
+      } else {
+        navigateTo(cat, null, { skipScroll: true });
+      }
     });
   });
 
@@ -813,11 +1189,35 @@ document.addEventListener("DOMContentLoaded", () => {
     sliderSection.addEventListener("mouseleave", startSlider);
   }
 
-  // Dealer Search
-  const dealerSearchInput = document.getElementById("dealerSearchInput");
-  if (dealerSearchInput) {
-    dealerSearchInput.addEventListener("input", (e) => {
-      renderDealers(e.target.value);
+  // Dealer Search (both modal & dedicated Dealers page)
+  ["dealerSearchInput", "dealerPageSearchInput"].forEach(inputId => {
+    const el = document.getElementById(inputId);
+    if (el) {
+      el.addEventListener("input", (e) => {
+        renderDealers(e.target.value);
+      });
+    }
+  });
+
+  // Close overlays on Escape & polyfill closedby="any" light dismiss where needed
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      closeMobileMenu();
+      closeCart();
+      closeQuickView();
+      closeDealerModal();
+    }
+  });
+
+  if (!("closedBy" in HTMLDialogElement.prototype)) {
+    const outsideDialog = (e, dialog) => {
+      const r = dialog.getBoundingClientRect();
+      return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+    };
+    document.querySelectorAll('dialog[closedby="any"]').forEach((dialog) => {
+      let pressedOutside = false;
+      dialog.addEventListener("pointerdown", (e) => { pressedOutside = outsideDialog(e, dialog); });
+      dialog.addEventListener("pointerup", (e) => { if (pressedOutside && outsideDialog(e, dialog)) dialog.close(); });
     });
   }
 
