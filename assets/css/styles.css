@@ -1733,6 +1733,56 @@ img {
   gap: 14px;
   flex-wrap: wrap;
 }
+.footer-career-box {
+  margin-top: 16px;
+}
+.footer-career-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--radius-sm);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  transition: var(--transition);
+}
+.footer-career-link:hover {
+  border-color: var(--primary);
+  background: rgba(211, 47, 47, 0.16);
+}
+.footer-career-pill {
+  background: var(--primary-gradient);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: var(--radius-full);
+  white-space: nowrap;
+}
+.footer-bottom-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.footer-bottom-career {
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.footer-bottom-career:hover {
+  color: var(--primary);
+}
+@media (max-width: 768px) {
+  .footer-bottom-right {
+    justify-content: center;
+  }
+}
 @media (min-width: 769px) {
   .footer-bottom {
     padding-right: 76px;
